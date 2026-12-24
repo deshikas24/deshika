@@ -51,7 +51,9 @@ export type Database = {
           description: string | null
           id: string
           image_url: string | null
+          is_active: boolean
           name: string
+          show_on_homepage: boolean
           slug: string
           sort_order: number
           updated_at: string
@@ -62,7 +64,9 @@ export type Database = {
           description?: string | null
           id?: string
           image_url?: string | null
+          is_active?: boolean
           name: string
+          show_on_homepage?: boolean
           slug: string
           sort_order?: number
           updated_at?: string
@@ -72,9 +76,45 @@ export type Database = {
           description?: string | null
           id?: string
           image_url?: string | null
+          is_active?: boolean
           name?: string
+          show_on_homepage?: boolean
           slug?: string
           sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      contact_messages: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          is_read: boolean
+          message: string
+          name: string
+          phone: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          is_read?: boolean
+          message: string
+          name: string
+          phone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          is_read?: boolean
+          message?: string
+          name?: string
+          phone?: string | null
           updated_at?: string
         }
         Relationships: []
@@ -112,6 +152,179 @@ export type Database = {
           id?: string
           is_active?: boolean
           min_order_amount?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      landing_page_sections: {
+        Row: {
+          content_json: NonNullable<Json>
+          created_at: string
+          display_order: number
+          id: string
+          landing_page_id: string
+          section_type: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          content_json?: NonNullable<Json>
+          created_at?: string
+          display_order?: number
+          id?: string
+          landing_page_id: string
+          section_type: string
+          updated_at?: string
+        }
+        Update: {
+          content_json?: NonNullable<Json>
+          created_at?: string
+          display_order?: number
+          id?: string
+          landing_page_id?: string
+          section_type?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "landing_page_sections_landing_page_id_fkey"
+            columns: ["landing_page_id"]
+            isOneToOne: false
+            referencedRelation: "landing_pages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      landing_pages: {
+        Row: {
+          created_at: string
+          id: string
+          is_published: boolean
+          product_id: string | null
+          settings_json: NonNullable<Json>
+          slug: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          product_id?: string | null
+          settings_json?: NonNullable<Json>
+          slug: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          product_id?: string | null
+          settings_json?: NonNullable<Json>
+          slug?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "landing_pages_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      landing_reviews: {
+        Row: {
+          author_name: string
+          comment: string
+          created_at: string
+          id: string
+          is_approved: boolean
+          landing_page_id: string
+          rating: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_name: string
+          comment: string
+          created_at?: string
+          id?: string
+          is_approved?: boolean
+          landing_page_id: string
+          rating: number
+          updated_at?: string
+        }
+        Update: {
+          author_name?: string
+          comment?: string
+          created_at?: string
+          id?: string
+          is_approved?: boolean
+          landing_page_id?: string
+          rating?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "landing_reviews_landing_page_id_fkey"
+            columns: ["landing_page_id"]
+            isOneToOne: false
+            referencedRelation: "landing_pages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      newsletter_subscribers: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          source: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          source?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          source?: string
+        }
+        Relationships: []
+      }
+      notification_settings: {
+        Row: {
+          admin_email: string | null
+          browser_enabled: boolean
+          email_enabled: boolean
+          enabled: boolean
+          id: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_email?: string | null
+          browser_enabled?: boolean
+          email_enabled?: boolean
+          enabled?: boolean
+          id?: number
+          updated_at?: string
+        }
+        Update: {
+          admin_email?: string | null
+          browser_enabled?: boolean
+          email_enabled?: boolean
+          enabled?: boolean
+          id?: number
           updated_at?: string
         }
         Relationships: []
@@ -182,14 +395,19 @@ export type Database = {
           coupon_code: string | null
           created_at: string
           customer_name: string
+          deleted_at: string | null
           delivery_area: string
           discount: number
           full_address: string
           id: string
+          is_test: boolean
+          order_number: number
           payload_hash: string
+          payment_fee: number
           payment_method: string
           phone: string
           receipt_hash: string
+          sender_number: string | null
           shipping_fee: number
           status: string
           total: number
@@ -204,14 +422,19 @@ export type Database = {
           coupon_code?: string | null
           created_at?: string
           customer_name: string
+          deleted_at?: string | null
           delivery_area?: string
           discount?: number
           full_address: string
           id?: string
+          is_test?: boolean
+          order_number?: number
           payload_hash: string
+          payment_fee?: number
           payment_method?: string
           phone: string
           receipt_hash: string
+          sender_number?: string | null
           shipping_fee?: number
           status?: string
           total: number
@@ -225,14 +448,19 @@ export type Database = {
           coupon_code?: string | null
           created_at?: string
           customer_name?: string
+          deleted_at?: string | null
           delivery_area?: string
           discount?: number
           full_address?: string
           id?: string
+          is_test?: boolean
+          order_number?: number
           payload_hash?: string
+          payment_fee?: number
           payment_method?: string
           phone?: string
           receipt_hash?: string
+          sender_number?: string | null
           shipping_fee?: number
           status?: string
           total?: number
@@ -327,6 +555,8 @@ export type Database = {
           compare_at_price: number | null
           created_at: string
           description: string | null
+          faqs: NonNullable<Json>
+          features: string[]
           flash_sale_end_time: string | null
           id: string
           images: string[]
@@ -339,6 +569,7 @@ export type Database = {
           slug: string
           stock: number
           updated_at: string
+          video_url: string | null
         }
         ComputedFields: never
         Insert: {
@@ -346,6 +577,8 @@ export type Database = {
           compare_at_price?: number | null
           created_at?: string
           description?: string | null
+          faqs?: NonNullable<Json>
+          features?: string[]
           flash_sale_end_time?: string | null
           id?: string
           images?: string[]
@@ -358,12 +591,15 @@ export type Database = {
           slug: string
           stock?: number
           updated_at?: string
+          video_url?: string | null
         }
         Update: {
           category_id?: string | null
           compare_at_price?: number | null
           created_at?: string
           description?: string | null
+          faqs?: NonNullable<Json>
+          features?: string[]
           flash_sale_end_time?: string | null
           id?: string
           images?: string[]
@@ -376,6 +612,7 @@ export type Database = {
           slug?: string
           stock?: number
           updated_at?: string
+          video_url?: string | null
         }
         Relationships: [
           {
@@ -417,6 +654,45 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      return_requests: {
+        Row: {
+          created_at: string
+          id: string
+          order_id: string
+          reason: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          order_id: string
+          reason: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          order_id?: string
+          reason?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "return_requests_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       reviews: {
         Row: {
@@ -485,6 +761,62 @@ export type Database = {
         }
         Relationships: []
       }
+      tracking_event_log: {
+        Row: {
+          created_at: string
+          event_id: string
+          event_name: string
+          id: string
+          is_test: boolean
+          message: string | null
+          ok: boolean
+          provider: string
+          status_code: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          event_id: string
+          event_name: string
+          id?: string
+          is_test?: boolean
+          message?: string | null
+          ok: boolean
+          provider: string
+          status_code?: number | null
+        }
+        Update: {
+          created_at?: string
+          event_id?: string
+          event_name?: string
+          id?: string
+          is_test?: boolean
+          message?: string | null
+          ok?: boolean
+          provider?: string
+          status_code?: number | null
+        }
+        Relationships: []
+      }
+      tracking_secrets: {
+        Row: {
+          key: string
+          updated_at: string
+          value: string
+        }
+        ComputedFields: never
+        Insert: {
+          key: string
+          updated_at?: string
+          value: string
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          value?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -543,6 +875,7 @@ export type Database = {
     }
     Functions: {
       admin_setup_open: { Args: Record<PropertyKey, never>; Returns: boolean }
+      best_selling_product_ids: { Args: { _limit?: number }; Returns: string[] }
       check_coupon: {
         Args: { p_code: string; p_subtotal: number }
         Returns: {
@@ -568,6 +901,14 @@ export type Database = {
           p_user_id?: string
         }
         Returns: string
+      }
+      product_review_stats: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          avg_rating: number
+          product_id: string
+          review_count: number
+        }[]
       }
       read_store_receipt: {
         Args: { p_order_id: string; p_receipt_token: string }
