@@ -30,8 +30,8 @@ export function buildWebManifest(faviconUrl: string | null) {
   const safeFavicon = typeof faviconUrl === 'string' && faviconUrl.startsWith('https://') ? faviconUrl : null;
   const icons: ManifestIcon[] = [
     ...(safeFavicon ? [{ src: safeFavicon, sizes: 'any', type: 'image/png', purpose: 'any' }] : []),
-    { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-    { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+    { src: '/icons/deshika-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+    { src: '/icons/deshika-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
   ];
   return {
     name: 'Deshika',
@@ -41,7 +41,7 @@ export function buildWebManifest(faviconUrl: string | null) {
     scope: '/',
     display: 'standalone',
     background_color: '#FFFFFF',
-    theme_color: '#2457D6',
+    theme_color: '#056B42',
     icons,
   };
 }

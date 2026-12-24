@@ -13,7 +13,7 @@ type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{
 export function InstallAppBanner({ initialIcon }: { initialIcon?: string | null | undefined }) {
   const path = useRouterState({ select: (r) => r.location.pathname });
   const { data: storefront } = useQuery(storefrontQuery);
-  const iconSrc = storefront?.faviconUrl ?? initialIcon ?? "/icons/icon-192.png";
+  const iconSrc = storefront?.faviconUrl ?? initialIcon ?? "/icons/deshika-192.png";
   const [deferred, setDeferred] = useState<InstallEvent | null>(null);
   const [platform, setPlatform] = useState<InstallPlatform>("none");
   const [standalone, setStandalone] = useState(true);

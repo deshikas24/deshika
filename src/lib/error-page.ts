@@ -12,8 +12,8 @@ export function renderErrorPage(): string {
       p { color: #667085; margin: 0 0 1.5rem; }
       .actions { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
       a, button { padding: 0.5rem 1rem; border-radius: 0.375rem; font: inherit; cursor: pointer; text-decoration: none; border: 1px solid transparent; }
-      .primary { background: #2457d6; color: #fff; }
-      .secondary { background: #fff; color: #2457d6; border-color: #d9e3ff; }
+      .primary { background: #056b42; color: #fff; }
+      .secondary { background: #fff; color: #056b42; border-color: #cce5d3; }
     </style>
   </head>
   <body>

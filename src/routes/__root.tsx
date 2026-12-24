@@ -111,9 +111,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" },
       { rel: "stylesheet", href: "https://fonts.maateen.me/kalpurush/font.css" },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/icons/icon-192.png" },
+      { rel: "apple-touch-icon", href: "/icons/deshika-apple-180.png" },
     ],
     scripts: [{ children: CONSENT_DEFAULTS_SCRIPT }],
   }),
@@ -199,12 +199,12 @@ function StoreFavicon() {
   useEffect(() => {
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
     if (icon) {
-      icon.href = data?.faviconUrl ?? '/favicon.ico';
-      icon.type = data?.faviconUrl ? 'image/png' : 'image/x-icon';
+      icon.href = data?.faviconUrl ?? '/favicon.png';
+      icon.type = 'image/png';
     }
     const touch = document.querySelector<HTMLLinkElement>('link[rel="apple-touch-icon"]');
     if (touch) {
-      touch.href = data?.faviconUrl ?? '/icons/icon-192.png';
+      touch.href = data?.faviconUrl ?? '/icons/deshika-apple-180.png';
     }
   }, [data?.faviconUrl, path]);
   return null;

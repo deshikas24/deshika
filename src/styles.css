@@ -119,56 +119,56 @@
   --facebook: #1877F2;
   --facebook-foreground: #FFFFFF;
   --radius: 0.875rem;
-  /* Deshika palette — Premium Cobalt Blue + White (final). White stays dominant; cobalt marks actions and active states. */
+  /* Deshika palette — Logo Green + White. White stays dominant; green marks actions and active states. */
   --background: #FFFFFF;
   --foreground: #17212B;
   --card: #FFFFFF;
   --card-foreground: #17212B;
   --popover: #FFFFFF;
   --popover-foreground: #17212B;
-  /* Cobalt: primary buttons, active nav, links, focus, charts, purchase actions */
-  --primary: #2457D6;
+  /* Logo green: primary buttons, active nav, links, focus, charts, purchase actions */
+  --primary: #056B42;
   --primary-foreground: #FFFFFF;
-  --primary-hover: #1D45B8;
-  --primary-active: #193B9C;
-  --primary-light: #F3F6FF;
-  --primary-soft: #E8EEFF;
-  --primary-border: #D9E3FF;
+  --primary-hover: #04583A;
+  --primary-active: #03472E;
+  --primary-light: #F2F8F3;
+  --primary-soft: #E3F1E7;
+  --primary-border: #CCE5D3;
   /* Charcoal for headings and dark media frames */
-  --brand-deep: #17212B;
+  --brand-deep: #0B3D2C;
   --brand-deep-foreground: #FFFFFF;
-  /* Deeper cobalt for selected pills and hover */
-  --royal: #1D45B8;
+  /* Deeper green for selected pills and hover */
+  --royal: #04583A;
   --royal-foreground: #FFFFFF;
-  --tint: #F3F6FF;
+  --tint: #F2F8F3;
   /* Offer accent for discount badges and rating stars only */
   --orange: #B45309;
   --orange-hover: #92400E;
   --orange-foreground: #FFFFFF;
-  --pastel-1: #F3F6FF;
+  --pastel-1: #F2F8F3;
   --pastel-2: #F8FAFC;
-  --pastel-3: #F3F6FF;
+  --pastel-3: #F2F8F3;
   --pastel-4: #F8FAFC;
-  /* Category icons share one soft-blue treatment */
-  --cat-1: #F3F6FF;
-  --cat-1-fg: #2457D6;
-  --cat-2: #F3F6FF;
-  --cat-2-fg: #2457D6;
-  --cat-3: #F3F6FF;
-  --cat-3-fg: #2457D6;
-  --cat-4: #F3F6FF;
-  --cat-4-fg: #2457D6;
-  --cat-5: #F3F6FF;
-  --cat-5-fg: #2457D6;
-  --cat-6: #F3F6FF;
-  --cat-6-fg: #2457D6;
-  --secondary: #F3F6FF;
+  /* Category icons share one soft-green treatment */
+  --cat-1: #F2F8F3;
+  --cat-1-fg: #056B42;
+  --cat-2: #F2F8F3;
+  --cat-2-fg: #056B42;
+  --cat-3: #F2F8F3;
+  --cat-3-fg: #056B42;
+  --cat-4: #F2F8F3;
+  --cat-4-fg: #056B42;
+  --cat-5: #F2F8F3;
+  --cat-5-fg: #056B42;
+  --cat-6: #F2F8F3;
+  --cat-6-fg: #056B42;
+  --secondary: #F2F8F3;
   --secondary-foreground: #17212B;
   --muted: #F8FAFC;
   --muted-foreground: #667085;
   --subtle-foreground: #98A2B3;
-  --accent: #E8EEFF;
-  --accent-foreground: #193B9C;
+  --accent: #E3F1E7;
+  --accent-foreground: #03472E;
   --destructive: #B91C1C;
   --destructive-foreground: #FFFFFF;
   --success: #15803D;
@@ -178,9 +178,9 @@
   --info: #0369A1;
   --info-foreground: #FFFFFF;
   /* Dashboard metric cards: one tinted surface per metric */
-  --metric-sales: #EEF3FF;
-  --metric-sales-fg: #1D45B8;
-  --metric-sales-border: #C7D6FF;
+  --metric-sales: #F3F9E8;
+  --metric-sales-fg: #4D7C0F;
+  --metric-sales-border: #D5E8B0;
   --metric-orders: #F5F0FF;
   --metric-orders-fg: #6D28D9;
   --metric-orders-border: #DDD0FB;
@@ -205,20 +205,20 @@
   --status-returned: #64748B;
   --border: #E7EAF0;
   --input: #D9DEE7;
-  --ring: #2457D6;
-  /* Admin sidebar: white surface, cobalt active item */
+  --ring: #056B42;
+  /* Admin sidebar: white surface, green active item */
   --sidebar: #FFFFFF;
   --sidebar-foreground: #17212B;
-  --sidebar-primary: #2457D6;
+  --sidebar-primary: #056B42;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #F3F6FF;
-  --sidebar-accent-foreground: #2457D6;
+  --sidebar-accent: #F2F8F3;
+  --sidebar-accent-foreground: #056B42;
   --sidebar-border: #E7EAF0;
-  --sidebar-ring: #2457D6;
+  --sidebar-ring: #056B42;
   --gradient-brand: linear-gradient(135deg, var(--primary), var(--primary-hover));
   --gradient-deep: linear-gradient(135deg, var(--primary-hover), var(--primary-active));
   --shadow-card: 0 1px 2px rgb(23 33 43 / 0.04), 0 2px 8px -4px rgb(23 33 43 / 0.06);
-  --shadow-lift: 0 4px 10px rgb(23 33 43 / 0.06), 0 12px 24px -12px rgb(36 87 214 / 0.18);
+  --shadow-lift: 0 4px 10px rgb(23 33 43 / 0.06), 0 12px 24px -12px rgb(5 107 66 / 0.18);
 }
 
 @layer base {

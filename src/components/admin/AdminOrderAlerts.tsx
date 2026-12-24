@@ -57,7 +57,7 @@ async function showSystemAlert(o: AlertOrder) {
   const { title, body } = orderAlertText(o);
   // Android Chrome only allows notifications through a service worker.
   const reg = await navigator.serviceWorker.getRegistration(SW_URL) ?? await navigator.serviceWorker.register(SW_URL, { scope: "/admin" });
-  await reg.showNotification(title, { body, tag: o.id, icon: "/favicon.ico", data: { url: `/admin/orders/${o.id}` } });
+  await reg.showNotification(title, { body, tag: o.id, icon: "/icons/deshika-192.png", data: { url: `/admin/orders/${o.id}` } });
 }
 
 /** Bell in the admin header: watches for new orders while the admin panel is open. */
