@@ -1,0 +1,1 @@
+CREATE POLICY "No browser access to tracking secrets" ON public.tracking_secrets AS RESTRICTIVE FOR ALL TO anon, authenticated USING (false) WITH CHECK (false);

@@ -1,44 +1,19 @@
-/*
- * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
- */
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
- * --popover colours dropdown, select, menu and popover panels and follows --card;
- * --accent colours their highlighted item.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
- */
-
 @theme inline {
+  /* Inter has no Bengali letters, so Bangla text falls through to Kalpurush. */
+  --font-display: "Inter", "Kalpurush", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Kalpurush", ui-sans-serif, system-ui, sans-serif;
+  --font-bn: "Kalpurush", "Inter", sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -55,15 +30,64 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
+  --color-brand-deep: var(--brand-deep);
+  --color-royal: var(--royal);
+  --color-royal-foreground: var(--royal-foreground);
+  --color-tint: var(--tint);
+  --color-orange: var(--orange);
+  --color-orange-hover: var(--orange-hover);
+  --color-orange-foreground: var(--orange-foreground);
+  --color-success-foreground: var(--success-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-light: var(--primary-light);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-border: var(--primary-border);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-metric-sales: var(--metric-sales);
+  --color-metric-sales-fg: var(--metric-sales-fg);
+  --color-metric-sales-border: var(--metric-sales-border);
+  --color-metric-orders: var(--metric-orders);
+  --color-metric-orders-fg: var(--metric-orders-fg);
+  --color-metric-orders-border: var(--metric-orders-border);
+  --color-metric-pending: var(--metric-pending);
+  --color-metric-pending-fg: var(--metric-pending-fg);
+  --color-metric-pending-border: var(--metric-pending-border);
+  --color-metric-delivered: var(--metric-delivered);
+  --color-metric-delivered-fg: var(--metric-delivered-fg);
+  --color-metric-delivered-border: var(--metric-delivered-border);
+  --color-metric-customers: var(--metric-customers);
+  --color-metric-customers-fg: var(--metric-customers-fg);
+  --color-metric-customers-border: var(--metric-customers-border);
+  --color-metric-stock: var(--metric-stock);
+  --color-metric-stock-fg: var(--metric-stock-fg);
+  --color-metric-stock-border: var(--metric-stock-border);
+  --color-pastel-1: var(--pastel-1);
+  --color-pastel-2: var(--pastel-2);
+  --color-pastel-3: var(--pastel-3);
+  --color-pastel-4: var(--pastel-4);
+  --color-cat-1: var(--cat-1);
+  --color-cat-1-fg: var(--cat-1-fg);
+  --color-cat-2: var(--cat-2);
+  --color-cat-2-fg: var(--cat-2-fg);
+  --color-cat-3: var(--cat-3);
+  --color-cat-3-fg: var(--cat-3-fg);
+  --color-cat-4: var(--cat-4);
+  --color-cat-4-fg: var(--cat-4-fg);
+  --color-cat-5: var(--cat-5);
+  --color-cat-5-fg: var(--cat-5-fg);
+  --color-cat-6: var(--cat-6);
+  --color-cat-6-fg: var(--cat-6-fg);
+  --color-brand-deep-foreground: var(--brand-deep-foreground);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -72,87 +96,175 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-google-background: var(--google-background);
+  --color-google-border: var(--google-border);
+  --color-google-foreground: var(--google-foreground);
+  --color-call: var(--call);
+  --color-call-foreground: var(--call-foreground);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
+  --color-facebook: var(--facebook);
+  --color-facebook-foreground: var(--facebook-foreground);
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: var(--card);
-  --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-}
-
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: var(--card);
-  --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --google-background: #FFFFFF;
+  --google-border: #747775;
+  --google-foreground: #1F1F1F;
+  /* Official brand colours for the Help Center buttons */
+  --call: #0EA5E9;
+  --call-foreground: #FFFFFF;
+  --whatsapp: #25D366;
+  --whatsapp-foreground: #FFFFFF;
+  --facebook: #1877F2;
+  --facebook-foreground: #FFFFFF;
+  --radius: 0.875rem;
+  /* Comfort Z palette — Premium Cobalt Blue + White (final). White stays dominant; cobalt marks actions and active states. */
+  --background: #FFFFFF;
+  --foreground: #17212B;
+  --card: #FFFFFF;
+  --card-foreground: #17212B;
+  --popover: #FFFFFF;
+  --popover-foreground: #17212B;
+  /* Cobalt: primary buttons, active nav, links, focus, charts, purchase actions */
+  --primary: #2457D6;
+  --primary-foreground: #FFFFFF;
+  --primary-hover: #1D45B8;
+  --primary-active: #193B9C;
+  --primary-light: #F3F6FF;
+  --primary-soft: #E8EEFF;
+  --primary-border: #D9E3FF;
+  /* Charcoal for headings and dark media frames */
+  --brand-deep: #17212B;
+  --brand-deep-foreground: #FFFFFF;
+  /* Deeper cobalt for selected pills and hover */
+  --royal: #1D45B8;
+  --royal-foreground: #FFFFFF;
+  --tint: #F3F6FF;
+  /* Offer accent for discount badges and rating stars only */
+  --orange: #B45309;
+  --orange-hover: #92400E;
+  --orange-foreground: #FFFFFF;
+  --pastel-1: #F3F6FF;
+  --pastel-2: #F8FAFC;
+  --pastel-3: #F3F6FF;
+  --pastel-4: #F8FAFC;
+  /* Category icons share one soft-blue treatment */
+  --cat-1: #F3F6FF;
+  --cat-1-fg: #2457D6;
+  --cat-2: #F3F6FF;
+  --cat-2-fg: #2457D6;
+  --cat-3: #F3F6FF;
+  --cat-3-fg: #2457D6;
+  --cat-4: #F3F6FF;
+  --cat-4-fg: #2457D6;
+  --cat-5: #F3F6FF;
+  --cat-5-fg: #2457D6;
+  --cat-6: #F3F6FF;
+  --cat-6-fg: #2457D6;
+  --secondary: #F3F6FF;
+  --secondary-foreground: #17212B;
+  --muted: #F8FAFC;
+  --muted-foreground: #667085;
+  --subtle-foreground: #98A2B3;
+  --accent: #E8EEFF;
+  --accent-foreground: #193B9C;
+  --destructive: #B91C1C;
+  --destructive-foreground: #FFFFFF;
+  --success: #15803D;
+  --success-foreground: #FFFFFF;
+  --warning: #B45309;
+  --warning-foreground: #92400E;
+  --info: #0369A1;
+  --info-foreground: #FFFFFF;
+  /* Dashboard metric cards: one tinted surface per metric */
+  --metric-sales: #EEF3FF;
+  --metric-sales-fg: #1D45B8;
+  --metric-sales-border: #C7D6FF;
+  --metric-orders: #F5F0FF;
+  --metric-orders-fg: #6D28D9;
+  --metric-orders-border: #DDD0FB;
+  --metric-pending: #FFF7E8;
+  --metric-pending-fg: #B45309;
+  --metric-pending-border: #FBDDA9;
+  --metric-delivered: #ECFBF2;
+  --metric-delivered-fg: #15803D;
+  --metric-delivered-border: #BBEACD;
+  --metric-customers: #E8F8F7;
+  --metric-customers-fg: #0F766E;
+  --metric-customers-border: #B5E6E1;
+  --metric-stock: #FEF0F0;
+  --metric-stock-fg: #B91C1C;
+  --metric-stock-border: #F8C9C9;
+  /* Order-status chart: one clearly different hue per status */
+  --status-pending: #F59E0B;
+  --status-confirmed: #0EA5E9;
+  --status-shipped: #7C3AED;
+  --status-delivered: #16A34A;
+  --status-cancelled: #DC2626;
+  --status-returned: #64748B;
+  --border: #E7EAF0;
+  --input: #D9DEE7;
+  --ring: #2457D6;
+  /* Admin sidebar: white surface, cobalt active item */
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #17212B;
+  --sidebar-primary: #2457D6;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F3F6FF;
+  --sidebar-accent-foreground: #2457D6;
+  --sidebar-border: #E7EAF0;
+  --sidebar-ring: #2457D6;
+  --gradient-brand: linear-gradient(135deg, var(--primary), var(--primary-hover));
+  --gradient-deep: linear-gradient(135deg, var(--primary-hover), var(--primary-active));
+  --shadow-card: 0 1px 2px rgb(23 33 43 / 0.04), 0 2px 8px -4px rgb(23 33 43 / 0.06);
+  --shadow-lift: 0 4px 10px rgb(23 33 43 / 0.06), 0 12px 24px -12px rgb(36 87 214 / 0.18);
 }
 
 @layer base {
-  * {
-    border-color: var(--color-border);
-  }
-
+  * { border-color: var(--color-border); }
+  /* clip (not hidden) so the body never becomes a scroll container — hidden breaks position: sticky */
+  html, body { overflow-x: clip; }
+  button, a, input, select, textarea { touch-action: manipulation; }
   body {
+    letter-spacing: 0;
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
   }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline-color: var(--color-ring); }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@utility bg-gradient-brand { background-image: var(--gradient-brand); }
+@utility bg-gradient-deep { background-image: var(--gradient-deep); }
+@utility bg-gradient-soft { background-image: radial-gradient(ellipse at top left, color-mix(in oklch, var(--royal) 10%, transparent), transparent 55%), linear-gradient(180deg, var(--background), var(--tint)); }
+@utility shadow-card { box-shadow: var(--shadow-card); }
+@utility shadow-lift { box-shadow: var(--shadow-lift); }
+@utility font-bn { font-family: var(--font-bn); }
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+@keyframes cz-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+@utility animate-float { animation: cz-float 3s ease-in-out infinite; }
+
+/* Content written in the admin Pages editor */
+.cms-content h2 { @apply mt-6 mb-2 text-xl font-bold text-brand-deep; }
+.cms-content h3 { @apply mt-5 mb-2 text-lg font-semibold text-brand-deep; }
+.cms-content p { @apply my-3 leading-7; }
+.cms-content ul { @apply my-3 list-disc pl-6; }
+.cms-content ol { @apply my-3 list-decimal pl-6; }
+.cms-content li { @apply my-1; }
+.cms-content a { @apply text-royal underline; }
+.cms-content blockquote { @apply my-4 border-l-4 border-royal pl-4 italic text-muted-foreground; }
+.cms-content > :first-child { @apply mt-0; }
+
+/* Bengali vowel marks need extra room above and below. */
+:lang(bn), .font-bn { line-height: 1.75; letter-spacing: 0; }
+body { line-height: 1.6; }

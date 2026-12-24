@@ -1,0 +1,2 @@
+INSERT INTO public.site_settings (key, value) VALUES ('shipping', '{"insideDhaka":70,"outsideDhaka":130,"bkashNumber":"01897174887","nagadNumber":"01897174887"}'::jsonb)
+ON CONFLICT (key) DO UPDATE SET value = public.site_settings.value || '{"insideDhaka":70,"outsideDhaka":130}'::jsonb;

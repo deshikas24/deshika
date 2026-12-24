@@ -10,6 +10,14 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  // Opt in on external Pages CI; Lovable keeps its own pinned deployment target.
+  nitro: {
+    ...((process.env['NITRO_PRESET'] === 'cloudflare-pages' || process.env['CF_PAGES'] === '1') ? {
+      preset: 'cloudflare-pages',
+      output: { dir: 'dist', publicDir: 'dist', serverDir: 'dist/_worker.js' },
+    } : {}),
+    cloudflare: { nodeCompat: true, deployConfig: true },
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

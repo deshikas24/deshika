@@ -1,0 +1,16 @@
+[
+ {"capability":"code","source":"code archive comfortz1-main.zip (TanStack Start, originally a Lovable project)","outcome":"migrate","status":"in_progress","next_action":"copy source, typecheck, run tests"},
+ {"capability":"schema","source":"35 SQL migrations, 22 tables, 12 functions","outcome":"pending owner decision","status":"pending","next_action":"owner chooses backend (skipped the question); migrations kept for reference in docs/original-supabase/migrations"},
+ {"capability":"records","source":"external Supabase project zqynmepgfvcqwmvsmcwr; no export in archive","outcome":"pending","status":"pending","next_action":"reconnect original project, or export tables as CSV/JSON"},
+ {"capability":"auth identities","source":"Supabase Auth on the original project (email/password, Google, Facebook)","outcome":"pending","status":"pending","next_action":"depends on backend decision"},
+ {"capability":"authorization","source":"user_roles + has_role, RLS policies in migrations","outcome":"preserved in code and migrations","status":"unverified","next_action":"verify once a backend is connected"},
+ {"capability":"uploaded file bytes","source":"storage buckets product-images, product-videos on the original project; bucket creation not in migrations","outcome":"pending","status":"pending","next_action":"create buckets on a new backend or reuse the original"},
+ {"capability":"external providers","source":"Meta Pixel/CAPI, TikTok Events, GTM (ids and tokens stored in database)","outcome":"preserve","status":"unverified","next_action":"values live in the database; re-enter in Admin > Tracking on a new backend"},
+ {"capability":"public endpoints","source":"/sitemap.xml, /manifest.webmanifest server routes","outcome":"migrate","status":"in_progress","next_action":"verify after backend connected"},
+ {"capability":"callbacks","source":"OAuth and password recovery redirect to /login and /reset-password","outcome":"preserve","status":"pending","next_action":"add this project's URLs to the Supabase auth redirect allowlist"},
+ {"capability":"webhooks","source":"none found","outcome":"none","status":"verified","next_action":""},
+ {"capability":"schedules","source":"none found (no pg_cron, no cron routes)","outcome":"none","status":"verified","next_action":""},
+ {"capability":"secrets","source":"SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SERVICE_ROLE_KEY, VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY/VITE_SUPABASE_PUBLISHABLE_KEY","outcome":"needed","status":"pending","next_action":"owner supplies after backend decision"},
+ {"capability":"cutover","source":"comfort-z-bangladesh-boutique.lovable.app and Cloudflare Pages deployment","outcome":"not started","status":"pending","next_action":"owner decision"},
+ {"capability":"verification","source":"31 vitest files","outcome":"run tests and build","status":"in_progress","next_action":"run after copy"}
+]

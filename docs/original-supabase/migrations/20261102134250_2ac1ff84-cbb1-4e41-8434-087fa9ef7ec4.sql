@@ -1,0 +1,2 @@
+ALTER TABLE public.landing_page_sections DROP CONSTRAINT IF EXISTS landing_page_sections_section_type_check;
+ALTER TABLE public.landing_page_sections ADD CONSTRAINT landing_page_sections_section_type_check CHECK (section_type IN ('hero','rich_text','product_grid','benefits','reviews','cta'));

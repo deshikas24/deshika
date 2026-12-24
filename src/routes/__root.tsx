@@ -1,17 +1,33 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { SiteHeader } from "../components/SiteHeader";
+import { AuthProvider } from "../lib/auth";
+import { CartProvider } from '../lib/cart';
+import { SiteFooter, MinimalFooter } from "../components/SiteFooter";
+import { Toaster } from "../components/ui/sonner";
+import { MobileBottomNav } from "../components/MobileBottomNav";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { landingQuery, pagesQuery, storefrontQuery } from "../lib/catalog.queries";
+import { normalizeLandingSettings } from "../lib/landing";
+import { TrackingManager } from "../components/TrackingManager";
+import { CONSENT_DEFAULTS_SCRIPT } from "../lib/consent-defaults";
+import { WishlistProvider } from "../lib/wishlist";
+import { CartTracker } from "../components/CartTracker";
+import { PromoPopup } from "../components/PromoPopup";
+import { SupportLauncher } from "../components/SupportLauncher";
+import { InstallAppBanner } from "../components/InstallAppBanner";
 
 function NotFoundComponent() {
   return (
@@ -74,30 +90,38 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  staticData: { sitemap: false },
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { title: "Comfort Z" },
+      { name: "description", content: "Comfort Z online store for Bangladesh." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "theme-color", content: "#FFFFFF" },
+      { property: "og:site_name", content: "Comfort Z" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.maateen.me/kalpurush/font.css" },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/icons/icon-192.png" },
     ],
+    scripts: [{ children: CONSENT_DEFAULTS_SCRIPT }],
   }),
+  loader: async ({ context }) => {
+    const results = await Promise.allSettled([context.queryClient.ensureQueryData(storefrontQuery), context.queryClient.ensureQueryData(pagesQuery)]);
+    const storefront = results[0];
+    return { faviconUrl: storefront?.status === "fulfilled" ? storefront.value.faviconUrl : null };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -120,11 +144,68 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { faviconUrl } = Route.useLoaderData();
+  const path = useRouterState({ select: (r) => r.location.pathname });
+  const isLanding = path.startsWith("/landing/");
+  const landingSlug = isLanding ? path.slice("/landing/".length).split("/")[0] ?? "" : "";
+  const showBottomNav = !path.startsWith("/admin") && !path.startsWith("/checkout") && !isLanding;
+  const isAdminPanel = path.startsWith("/admin") && !path.startsWith("/admin/login") && !path.startsWith("/admin/setup");
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <StoreFavicon />
+      <AuthProvider>
+        <CartProvider>
+        <WishlistProvider>
+        <CartTracker />
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        {isAdminPanel ? <Outlet /> : (
+        <StorefrontShell isLanding={isLanding} landingSlug={landingSlug} showBottomNav={showBottomNav} faviconUrl={faviconUrl}>
+          <Outlet />
+        </StorefrontShell>
+        )}
+        {showBottomNav && <MobileBottomNav />}
+        {!path.startsWith("/admin") && <TrackingManager />}
+        {!path.startsWith("/admin") && !path.startsWith("/checkout") && !isLanding && <PromoPopup />}
+        {!path.startsWith("/admin") && !path.startsWith("/checkout") && <SupportLauncher />}
+        <Toaster richColors position="top-center" />
+        </WishlistProvider>
+        </CartProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
+}
+
+function StorefrontShell({ isLanding, landingSlug, showBottomNav, faviconUrl, children }: {
+  isLanding: boolean; landingSlug: string; showBottomNav: boolean; faviconUrl: string | null; children: ReactNode;
+}) {
+  const { data: landing } = useQuery({ ...landingQuery(landingSlug), enabled: isLanding && Boolean(landingSlug) });
+  const landingSettings = isLanding && landing ? normalizeLandingSettings(landing.settings_json) : null;
+  const showHeader = !landingSettings || landingSettings.showHeader;
+  const showFooter = !landingSettings || landingSettings.showFooter;
+  return (
+    <div className={`flex min-h-screen flex-col ${showBottomNav ? "pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0" : ""}`}>
+      {!isLanding && <InstallAppBanner initialIcon={faviconUrl} />}
+      {showHeader && <SiteHeader />}
+      <main className="flex-1">{children}</main>
+      {showFooter && (isLanding ? <MinimalFooter /> : <SiteFooter />)}
+    </div>
+  );
+}
+
+function StoreFavicon() {
+  const { data } = useQuery(storefrontQuery);
+  const path = useRouterState({ select: (r) => r.location.pathname });
+  useEffect(() => {
+    const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (icon) {
+      icon.href = data?.faviconUrl ?? '/favicon.ico';
+      icon.type = data?.faviconUrl ? 'image/png' : 'image/x-icon';
+    }
+    const touch = document.querySelector<HTMLLinkElement>('link[rel="apple-touch-icon"]');
+    if (touch) {
+      touch.href = data?.faviconUrl ?? '/icons/icon-192.png';
+    }
+  }, [data?.faviconUrl, path]);
+  return null;
 }
