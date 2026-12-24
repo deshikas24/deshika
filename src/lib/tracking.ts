@@ -12,7 +12,7 @@ declare global { interface Window { fbq?: Fbq; _fbq?: Fbq; dataLayer?: unknown[]
 
 export const PURPOSES: Purpose[] = ['analytics', 'advertising'];
 export const CONSENT_NOTICE_VERSION = '2026-11-14';
-const NOTICE_KEY = 'comfort-z-consent-notice';
+const NOTICE_KEY = 'deshika-consent-notice';
 
 let cfg: TrackingSettings | null = null;
 let ready = false;
@@ -131,13 +131,13 @@ function rememberClickIds() {
   try {
     const q = new URLSearchParams(location.search);
     const fbclid = q.get('fbclid'); const ttclid = q.get('ttclid');
-    if (fbclid) sessionStorage.setItem('cz-fbc', `fb.1.${Date.now()}.${fbclid.slice(0, 200)}`);
-    if (ttclid) sessionStorage.setItem('cz-ttclid', ttclid.slice(0, 200));
+    if (fbclid) sessionStorage.setItem('dk-fbc', `fb.1.${Date.now()}.${fbclid.slice(0, 200)}`);
+    if (ttclid) sessionStorage.setItem('dk-ttclid', ttclid.slice(0, 200));
   } catch { /* ignore */ }
 }
 function clickIds() {
   let fbc: string | undefined, ttclid: string | undefined;
-  try { fbc = sessionStorage.getItem('cz-fbc') ?? undefined; ttclid = sessionStorage.getItem('cz-ttclid') ?? undefined; } catch { /* ignore */ }
+  try { fbc = sessionStorage.getItem('dk-fbc') ?? undefined; ttclid = sessionStorage.getItem('dk-ttclid') ?? undefined; } catch { /* ignore */ }
   return { fbp: cookie('_fbp'), fbc: cookie('_fbc') ?? fbc, ttclid, ttp: cookie('_ttp') };
 }
 
@@ -220,7 +220,7 @@ export const track = {
   },
   /** Fires once per order, even if the confirmation page is reloaded. Same event_id as the server copy. */
   purchase(orderId: string, value: number, receiptToken?: string, items: TrackItem[] = []) {
-    const key = `comfort-z-tracked-${orderId}`;
+    const key = `deshika-tracked-${orderId}`;
     try { if (localStorage.getItem(key)) return; } catch { /* ignore */ }
     if (later(() => track.purchase(orderId, value, receiptToken, items))) return;
     if (!cfg) return;

@@ -5,7 +5,7 @@ export type SocialProvider = 'google' | 'facebook';
 /** Check public provider settings before navigating so disabled providers never open an error page. */
 export async function openSocialSignIn(provider: SocialProvider): Promise<void> {
   const base = import.meta.env['VITE_SUPABASE_URL'];
-  const key = import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY'];
+  const key = import.meta.env['VITE_SUPABASE_ANON_KEY'] || import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY'];
   if (!base || !key) throw new Error('Social sign-in is unavailable. Please use email and password.');
   const response = await fetch(`${base.replace(/\/+$/, '')}/auth/v1/settings`, { headers: { apikey: key } });
   if (!response.ok) throw new Error('Unable to check sign-in availability. Please try again.');

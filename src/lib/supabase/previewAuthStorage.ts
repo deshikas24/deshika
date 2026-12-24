@@ -1,4 +1,4 @@
-// Imported with the Comfort Z code; connects to the store owner's own Supabase project.
+// Imported with the Deshika code; connects to the store owner's own Supabase project.
 
 /** Storage accepted by Supabase's `auth.storage` option; `localStorage` and the editor broker both satisfy it. */
 export interface PreviewAuthStorage {

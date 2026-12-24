@@ -11,7 +11,7 @@ The initial server-rendered page still uses public server functions. Browser nav
 Configure these **before building** on an external host:
 
 ```text
-VITE_SUPABASE_URL=https://zqynmepgfvcqwmvsmcwr.supabase.co
+VITE_SUPABASE_URL=https://fkunzlycbtlikpbulohd.supabase.co
 VITE_SUPABASE_ANON_KEY=<your Supabase publishable or legacy anon key>
 ```
 
@@ -32,7 +32,7 @@ Admin access is validated using `public.has_role(auth.uid(), 'admin')` and the p
 
 The exact active-products/options and public-settings SQL is versioned in:
 
-- `supabase/migrations/20261126111517_c1629cbc-f927-49f6-ad8d-cfb3929cab4d.sql`
+- `supabase/migrations/` (the original history is kept for reference in `docs/original-supabase/migrations`)
 
 Apply the repository migration history when setting up a new Supabase project; do not replace these policies with `USING (true)` for products or settings. Private tracking tokens and order notification email settings remain inaccessible to anonymous visitors.
 
@@ -69,6 +69,7 @@ Configure these separately for **Production and Preview** in Cloudflare Pages:
 | --- | --- | --- |
 | `VITE_SUPABASE_URL` | Build | External Supabase project URL |
 | `VITE_SUPABASE_ANON_KEY` | Build | Public anon/publishable key (or use `VITE_SUPABASE_PUBLISHABLE_KEY`) |
+| `VITE_SITE_URL` | Build | The store's final public address, e.g. `https://your-domain.com` (used for canonical links, sitemap and robots.txt) |
 | `SUPABASE_URL` | Functions runtime; build if prerendering | Same project URL |
 | `SUPABASE_PUBLISHABLE_KEY` | Functions runtime; build if prerendering | Same public key |
 | `SUPABASE_SERVICE_ROLE_KEY` | Encrypted Functions runtime secret only | Private service-role/secret key from the same external project |
@@ -83,16 +84,6 @@ Never prefix the private key with `VITE_`, commit it, place it in Wrangler `vars
 - Do not enable a Cloudflare script rewriter (such as Rocket Loader) for the storefront unless you separately verify consent and event ordering. If adding a Content Security Policy, allow the configured vendors' script/frame/connect endpoints; do not add a blanket policy that blocks them.
 - Check the consent banner by rejecting first (no advertising vendor requests), then accepting with configured IDs. Browser/ad-blocker restrictions may block vendor delivery even when the code is correct.
 
-### Meta tracking diagnosis (4 December 2026)
-
-- The published `comfortz1.lovable.app` and local preview returned no CSP header or CSP meta tag; no CSP violation was observed. No security policy was loosened and consent coverage was not changed.
-- Pixel `1815155649079079` and CAPI are enabled. A private CAPI token exists; no Meta test event code is saved. Recent server logs record HTTP 200 for AddToCart and InitiateCheckout, not Purchase. A saved token and these log entries do not establish Purchase receipt or attribution.
-- A missing current PageView after accepting advertising was repaired and observed in the local browser. Existing Meta SDK instances are preserved. Blocked purchases are no longer marked as dispatched; previously blocked shopping actions are not replayed on acceptance.
-- The local Meta SDK reported: “is unavailable on this website due to its traffic permission settings.” This is a provider-side domain restriction, not CSP. In Events Manager, select the dataset, open Settings → Traffic permissions, and review the allow/block lists for the actual production Cloudflare hostname. The Cloudflare address has not yet been supplied, so its headers and allowlist status remain unverified; localhost need not be added to the production allowlist.
-- If a CSP is configured externally, extend the existing policy narrowly: `script-src`/`script-src-elem` must permit `https://connect.facebook.net`; `img-src` and `connect-src` must permit `https://www.facebook.com` and any Facebook subdomains actually used by the Pixel. Do not replace the policy with `*` or add blanket unsafe script permissions. Browser CSP does not govern server CAPI requests.
-- Redeploy these code changes to Cloudflare (or publish to update Lovable), then test the real production URL after advertising acceptance. Verify `facebook.com/tr` event name, Pixel ID, BDT value and stable Purchase event ID, followed by receipt in Meta Test Events. No order was placed during this repair; Purchase remains unit-tested, not end-to-end or provider-verified.
-- Keep consent evidence, review dataset restrictions, accept Meta Business Tools Terms, disclose Meta sharing, and provide withdrawal through Cookie settings. This repair does not approve advertising spend.
-
 ### Deployment acceptance checks
 
 1. Confirm the build artifact contains `_worker.js/index.js`, its chunks, and `_routes.json` before deployment.
@@ -102,3 +93,10 @@ Never prefix the private key with `VITE_`, commit it, place it in Wrangler `vars
 5. Verify login/recovery redirects and Admin settings saves, then check Meta/TikTok test events and GTM preview with the real configured IDs.
 
 The configuration and local regression tests do not constitute a verified Cloudflare deployment. Cloudflare project access, runtime secrets, real tracking IDs and an authorized test order are still needed to complete the deployed checks.
+## Storage folders
+
+Two public buckets hold product media: `product-images` and `product-videos`. Both must be **Public** so shoppers can see the files; only admins can upload, replace or delete (storage policies).
+
+## First admin
+
+`/admin/setup` creates the first admin once and then locks itself. Only `deshikas24@gmail.com` can claim it (checked in the app and in the `claim_first_admin` database function).

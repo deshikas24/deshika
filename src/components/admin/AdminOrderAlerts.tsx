@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { supabase } from "@/lib/supabase/client";
 import { channelOn, newOrdersSince, orderAlertText, type AlertOrder } from "@/lib/order-alerts";
 
-const DEVICE_KEY = "cz-admin-order-alerts";
+const DEVICE_KEY = "dk-admin-order-alerts";
 const SW_URL = "/admin-alerts-sw.js";
 const POLL_MS = 10_000;
 

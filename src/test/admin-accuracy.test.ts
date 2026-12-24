@@ -38,7 +38,7 @@ describe("orders filter and statuses", () => {
 });
 
 describe("short order numbers", () => {
-  it("shows CZ-1001", () => expect(orderLabel({ id: "uuid", order_number: 1001 })).toBe("CZ-1001"));
+  it("shows DK-1001", () => expect(orderLabel({ id: "uuid", order_number: 1001 })).toBe("DK-1001"));
 });
 
 describe("Dhaka dates", () => {

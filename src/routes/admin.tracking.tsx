@@ -12,7 +12,7 @@ import { inputCls } from "@/components/AuthCard";
 import { Switch } from "@/components/ui/switch";
 import { EventLog, StatusBadge, type LogRow } from "@/components/admin/TrackingBits";
 
-export const Route = createFileRoute("/admin/tracking")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/tracking", title: "Tracking settings — Comfort Z Admin", description: "Manage tracking settings for your Comfort Z store.", noindex: true }), component: TrackingPage });
+export const Route = createFileRoute("/admin/tracking")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/tracking", title: "Tracking settings — Deshika Admin", description: "Manage tracking settings for your Deshika store.", noindex: true }), component: TrackingPage });
 
 type Secrets = { meta_capi_token: string; meta_test_code: string; tiktok_api_token: string; tiktok_test_code: string };
 const EMPTY_SECRETS: Secrets = { meta_capi_token: "", meta_test_code: "", tiktok_api_token: "", tiktok_test_code: "" };

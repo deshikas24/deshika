@@ -1,5 +1,6 @@
 import { passwordProblem } from "./password";
 import { createServerFn } from "@tanstack/react-start";
+import { OWNER_ADMIN_EMAIL } from "./admin-owner";
 
 export const getAdminSetupStatus = createServerFn({ method: "GET" }).handler(async () => {
   const { supabaseAdmin } = await import("@/lib/supabase/client.server");
@@ -19,6 +20,7 @@ export const createFirstAdmin = createServerFn({ method: "POST" })
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Enter a valid email address.");
     const rule = passwordProblem(password);
     if (rule) throw new Error(rule);
+    if (email !== OWNER_ADMIN_EMAIL) throw new Error(`The first admin account must use ${OWNER_ADMIN_EMAIL}.`);
     return { email, password, fullName };
   })
   .handler(async ({ data }) => {

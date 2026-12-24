@@ -3,9 +3,9 @@ import { cleanFacebook, normalizeSupport, whatsappLink } from "@/lib/support";
 import { homepageCategories, makePrimary, validateCategoryIcon } from "@/lib/category-admin";
 
 describe("support contacts", () => {
-  it("adds Bangladesh code to local WhatsApp numbers", () => expect(whatsappLink("01897174887")).toBe("https://wa.me/8801897174887"));
+  it("adds Bangladesh code to local WhatsApp numbers", () => expect(whatsappLink("01712345678")).toBe("https://wa.me/8801712345678"));
   it("rejects non-Facebook links", () => expect(cleanFacebook("https://evil.com/x")).toBe(""));
-  it("keeps m.me links", () => expect(normalizeSupport({ facebookUrl: "https://m.me/comfortz" }).facebookUrl).toBe("https://m.me/comfortz"));
+  it("keeps m.me links", () => expect(normalizeSupport({ facebookUrl: "https://m.me/deshika" }).facebookUrl).toBe("https://m.me/deshika"));
 });
 describe("categories", () => {
   it("homepage shows only active categories switched on, in order", () => {

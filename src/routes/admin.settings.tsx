@@ -6,7 +6,7 @@ import { supabase } from "@/lib/supabase/client";
 import { inputCls } from "@/components/AuthCard";
 import { OrderNotificationSettings } from "@/components/admin/OrderNotificationSettings";
 
-export const Route = createFileRoute("/admin/settings")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/settings", title: "Store settings — Comfort Z Admin", description: "Manage store settings for your Comfort Z store.", noindex: true }), component: SettingsPage });
+export const Route = createFileRoute("/admin/settings")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/settings", title: "Store settings — Deshika Admin", description: "Manage store settings for your Deshika store.", noindex: true }), component: SettingsPage });
 
 async function verifyCurrentPassword(password: string) {
   const { data } = await supabase.auth.getUser();

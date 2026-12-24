@@ -12,7 +12,7 @@ import { TestBadge } from "./admin.index";
 
 export const Route = createFileRoute("/admin/orders/recycle-bin")({
   staticData: { sitemap: false },
-  head: () => pageHead({ path: "/admin/orders/recycle-bin", title: "Recycle bin — Comfort Z Admin", description: "Restore or permanently delete removed orders.", noindex: true }),
+  head: () => pageHead({ path: "/admin/orders/recycle-bin", title: "Recycle bin — Deshika Admin", description: "Restore or permanently delete removed orders.", noindex: true }),
   component: RecycleBinPage,
 });
 

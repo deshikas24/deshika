@@ -37,7 +37,7 @@ describe("homepage v3", () => {
     expect(r[1]!.imageUrl).toBeNull();
   });
   it("social links must be https on their own site", () => {
-    expect(cleanSocial("https://instagram.com/comfortz", /(^|\.)instagram\.com$/)).toBe("https://instagram.com/comfortz");
+    expect(cleanSocial("https://instagram.com/deshika", /(^|\.)instagram\.com$/)).toBe("https://instagram.com/deshika");
     expect(normalizeSupport({ tiktokUrl: "https://evil.com/@x" }).tiktokUrl).toBe("");
   });
   it("newsletter accepts only real-looking emails", () => {

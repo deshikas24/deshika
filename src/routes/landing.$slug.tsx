@@ -19,14 +19,14 @@ export const Route = createFileRoute("/landing/$slug")({ staticData: { sitemap: 
     return { page, primaryProduct, categoryName };
   },
   head: ({ loaderData, params }) => {
-    if (!loaderData) return catalogHead(`/landing/${params.slug}`, "Page unavailable", "This Comfort Z page is not available.", { noindex: true });
+    if (!loaderData) return catalogHead(`/landing/${params.slug}`, "Page unavailable", "This Deshika page is not available.", { noindex: true });
     const { page, primaryProduct, categoryName } = loaderData;
     const settings = normalizeLandingSettings(page.settings_json);
     const hero = page.sections.find((s) => s.type === "hero");
     const spotlight = page.sections.find((s) => s.type === "product_showcase");
     const fallbackDesc = hero ? normalizeHero(hero.content).subtitle : spotlight ? normalizeProductShowcase(spotlight.content).mainDescription.slice(0, 160) : "";
     const title = settings.seoTitle || page.title;
-    const description = settings.seoDescription || fallbackDesc || `${page.title} — special offer from Comfort Z.`;
+    const description = settings.seoDescription || fallbackDesc || `${page.title} — special offer from Deshika.`;
     const image = settings.ogImage || primaryProduct?.images[0] || undefined;
     const head = catalogHead(`/landing/${page.slug}`, title, description, { image });
     if (!primaryProduct) return head;

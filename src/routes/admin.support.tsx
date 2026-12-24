@@ -10,7 +10,7 @@ import { supportQuery } from "@/lib/catalog.queries";
 import { DEFAULT_SUPPORT, SUPPORT_KEY, normalizeSupport, type SupportSettings } from "@/lib/support";
 
 export const Route = createFileRoute("/admin/support")({ staticData: { sitemap: false },
-  head: () => pageHead({ path: "/admin/support", title: "Support contacts — Comfort Z Admin", description: "Manage support contacts for your Comfort Z store.", noindex: true }),
+  head: () => pageHead({ path: "/admin/support", title: "Support contacts — Deshika Admin", description: "Manage support contacts for your Deshika store.", noindex: true }),
   component: SupportPage,
 });
 

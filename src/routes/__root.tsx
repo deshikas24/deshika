@@ -95,12 +95,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: "Comfort Z" },
-      { name: "description", content: "Comfort Z online store for Bangladesh." },
+      { title: "Deshika" },
+      { name: "description", content: "Deshika (দেশিকা) — online store for Bangladesh." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#FFFFFF" },
-      { property: "og:site_name", content: "Comfort Z" },
+      { property: "og:site_name", content: "Deshika" },
     ],
     links: [
       {

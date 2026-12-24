@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { supabase } from "@/lib/supabase/client";
 import { useAuth } from "./auth";
 
-export const WISHLIST_KEY = "comfortz-wishlist";
+export const WISHLIST_KEY = "deshika-wishlist";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** Reads the guest wishlist; anything that isn't a product ID is dropped. */

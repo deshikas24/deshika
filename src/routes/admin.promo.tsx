@@ -13,7 +13,7 @@ import { removeStoredImages, uploadProductImage } from "@/lib/product-admin.api"
 import { validateImageFile } from "@/lib/product-admin";
 
 export const Route = createFileRoute("/admin/promo")({ staticData: { sitemap: false },
-  head: () => pageHead({ path: "/admin/promo", title: "Promotional popup — Comfort Z Admin", description: "Manage promotional popup for your Comfort Z store.", noindex: true }),
+  head: () => pageHead({ path: "/admin/promo", title: "Promotional popup — Deshika Admin", description: "Manage promotional popup for your Deshika store.", noindex: true }),
   component: PromoPage,
 });
 

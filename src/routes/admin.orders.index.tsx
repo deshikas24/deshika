@@ -7,7 +7,7 @@ import { supabase } from "@/lib/supabase/client";
 import { ORDER_STATUSES, filterOrdersByKind, orderLabel, type OrderKind } from "@/lib/admin";
 import { OrdersTable } from "./admin.index";
 
-export const Route = createFileRoute("/admin/orders/")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/orders", title: "Orders — Comfort Z Admin", description: "Manage orders for your Comfort Z store.", noindex: true }), component: OrdersPage });
+export const Route = createFileRoute("/admin/orders/")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/orders", title: "Orders — Deshika Admin", description: "Manage orders for your Deshika store.", noindex: true }), component: OrdersPage });
 
 const KINDS: { id: OrderKind; label: string }[] = [{ id: "all", label: "All" }, { id: "real", label: "Real" }, { id: "test", label: "Test" }];
 const chip = (on: boolean) => `inline-flex min-h-9 items-center rounded-full px-3 text-sm font-semibold ${on ? "bg-primary text-primary-foreground shadow-sm" : "text-foreground/80 hover:bg-muted hover:text-foreground"}`;

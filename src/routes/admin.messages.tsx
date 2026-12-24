@@ -6,7 +6,7 @@ import { Check, Mail, Phone, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/lib/supabase/client";
 
-export const Route = createFileRoute("/admin/messages")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/messages", title: "Customer messages — Comfort Z Admin", description: "Manage customer messages for your Comfort Z store.", noindex: true }), component: MessagesAdmin });
+export const Route = createFileRoute("/admin/messages")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/messages", title: "Customer messages — Deshika Admin", description: "Manage customer messages for your Deshika store.", noindex: true }), component: MessagesAdmin });
 
 function MessagesAdmin() {
   const qc = useQueryClient();

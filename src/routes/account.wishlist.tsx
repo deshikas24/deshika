@@ -5,7 +5,7 @@ import { catalogQuery } from "@/lib/catalog.queries";
 import { useWishlist } from "@/lib/wishlist";
 import { ProductCard } from "@/components/ProductCard";
 
-export const Route = createFileRoute("/account/wishlist")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/account/wishlist", title: "My wishlist — Comfort Z", description: "View my wishlist for your Comfort Z account.", noindex: true }), component: WishlistPage });
+export const Route = createFileRoute("/account/wishlist")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/account/wishlist", title: "My wishlist — Deshika", description: "View my wishlist for your Deshika account.", noindex: true }), component: WishlistPage });
 
 function WishlistPage() {
   const { ids, ready } = useWishlist();

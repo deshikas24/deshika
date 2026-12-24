@@ -13,7 +13,7 @@ import {
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 
-export const Route = createFileRoute("/admin/products/")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/products", title: "Products — Comfort Z Admin", description: "Manage products for your Comfort Z store.", noindex: true }), component: ProductsPage });
+export const Route = createFileRoute("/admin/products/")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/products", title: "Products — Deshika Admin", description: "Manage products for your Deshika store.", noindex: true }), component: ProductsPage });
 
 function ProductsPage() {
   const qc = useQueryClient();

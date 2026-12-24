@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/lib/supabase/client";
 import { orderSummary, requireUserId } from "@/lib/account";
 
-export const Route = createFileRoute("/account/")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/account", title: "Account dashboard — Comfort Z", description: "View account dashboard for your Comfort Z account.", noindex: true }), component: Dashboard });
+export const Route = createFileRoute("/account/")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/account", title: "Account dashboard — Deshika", description: "View account dashboard for your Deshika account.", noindex: true }), component: Dashboard });
 
 function Dashboard() {
   const { user } = useAuth();

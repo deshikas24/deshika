@@ -16,7 +16,7 @@ import { validateImageFile } from "@/lib/product-admin";
 import { DEFAULT_HOMEPAGE, HOMEPAGE_KEY, SECTION_LABELS, normalizeHomepage, promoLink, type HomepageSettings, type PromoBanner } from "@/lib/homepage";
 
 export const Route = createFileRoute("/admin/homepage")({ staticData: { sitemap: false },
-  head: () => pageHead({ path: "/admin/homepage", title: "Homepage layout — Comfort Z Admin", description: "Manage homepage layout for your Comfort Z store.", noindex: true }),
+  head: () => pageHead({ path: "/admin/homepage", title: "Homepage layout — Deshika Admin", description: "Manage homepage layout for your Deshika store.", noindex: true }),
   component: HomepageAdmin,
 });
 

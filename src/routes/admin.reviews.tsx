@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { supabase } from "@/lib/supabase/client";
 import { Stars } from "@/components/ProductReviews";
 
-export const Route = createFileRoute("/admin/reviews")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/reviews", title: "Product reviews — Comfort Z Admin", description: "Manage product reviews for your Comfort Z store.", noindex: true }), component: ReviewsAdmin });
+export const Route = createFileRoute("/admin/reviews")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/reviews", title: "Product reviews — Deshika Admin", description: "Manage product reviews for your Deshika store.", noindex: true }), component: ReviewsAdmin });
 
 type UnifiedReview = {
   id: string;

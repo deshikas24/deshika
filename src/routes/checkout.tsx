@@ -19,7 +19,7 @@ import { CatalogError } from '@/components/CatalogGrid';
 
 export const Route = createFileRoute('/checkout')({ staticData: { sitemap: false },
   loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(catalogQuery), context.queryClient.ensureQueryData(shippingQuery)]),
-  head: () => catalogHead('/checkout', 'Checkout', 'Complete your Comfort Z order with Cash on Delivery.', { noindex: true }),
+  head: () => catalogHead('/checkout', 'Checkout', 'Complete your Deshika order with Cash on Delivery.', { noindex: true }),
   errorComponent: CatalogError,
   component: CheckoutPage,
 });
@@ -87,7 +87,7 @@ function CheckoutPage() {
       // Persist retry credentials before the request, so a lost response can be retried safely.
       localStorage.setItem(CHECKOUT_KEY, JSON.stringify(attempt));
       const result = await submitOrder({ data: { customer: parsed.data, items: cart.items, checkoutKey: attempt.checkoutKey, receiptToken: attempt.receiptToken } });
-      localStorage.setItem(`comfort-z-receipt-${result.orderId}`, attempt.receiptToken);
+      localStorage.setItem(`deshika-receipt-${result.orderId}`, attempt.receiptToken);
       cart.clear();
       localStorage.removeItem(CHECKOUT_KEY);
       void queryClient.invalidateQueries({ queryKey: ['catalog'] });

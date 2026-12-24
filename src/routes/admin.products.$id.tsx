@@ -7,7 +7,7 @@ import { supabase } from "@/lib/supabase/client";
 import { ProductForm } from "@/components/admin/ProductForm";
 import { removeStoredImages, saveVariants, updateProduct, resolveImageSlots } from "@/lib/product-admin.api";
 
-export const Route = createFileRoute("/admin/products/$id")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/products/$id", title: "Edit product — Comfort Z Admin", description: "Manage edit product for your Comfort Z store.", noindex: true }), component: EditProduct });
+export const Route = createFileRoute("/admin/products/$id")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/products/$id", title: "Edit product — Deshika Admin", description: "Manage edit product for your Deshika store.", noindex: true }), component: EditProduct });
 
 function EditProduct() {
   const { id } = Route.useParams();

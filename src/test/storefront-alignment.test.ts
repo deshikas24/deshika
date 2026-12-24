@@ -22,7 +22,7 @@ describe('optional storefront fields', () => {
   it('does not supply unwanted default footer copy', () => {
     expect(normalizeStorefront({}).footerDescription).toBe('');
     expect(normalizeStorefront({ footerDescription: ' ' }).footerDescription).toBe('');
-    expect(normalizeStorefront({ footerDescription: 'Shop Comfort Z' }).footerDescription).toBe('Shop Comfort Z');
+    expect(normalizeStorefront({ footerDescription: 'Shop Deshika' }).footerDescription).toBe('Shop Deshika');
   });
   it('only allows HTTPS favicon locations', () => {
     expect(normalizeStorefront({ faviconUrl: 'https://shop.example/favicon.png' }).faviconUrl).toBe('https://shop.example/favicon.png');

@@ -178,7 +178,7 @@ export function ProductForm({ product, variants: initialVariants = [], submitLab
           <div><p className="text-sm font-semibold">Search engine (SEO)</p><p className="text-xs text-muted-foreground">Optional. Leave empty to use the product name and description on Google and social shares.</p></div>
           <div>
             <label htmlFor="seoTitle" className="mb-1 flex justify-between text-sm font-semibold">SEO title<span className="font-normal text-muted-foreground">{values.seoTitle.length}/{SEO_TITLE_MAX}</span></label>
-            <input id="seoTitle" className={field} value={values.seoTitle} onChange={(e) => set("seoTitle", e.target.value)} maxLength={SEO_TITLE_MAX} placeholder={values.name ? `${values.name} — Comfort Z` : ""} />
+            <input id="seoTitle" className={field} value={values.seoTitle} onChange={(e) => set("seoTitle", e.target.value)} maxLength={SEO_TITLE_MAX} placeholder={values.name ? `${values.name} — Deshika` : ""} />
             {err("seoTitle")}
           </div>
           <div>

@@ -9,7 +9,7 @@ import { RichTextEditor, cleanHtml } from "@/components/admin/RichTextEditor";
 import { validatePage } from "@/lib/pages";
 import type { Tables } from "@/lib/supabase/types";
 
-export const Route = createFileRoute("/admin/pages")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/pages", title: "Content pages — Comfort Z Admin", description: "Manage content pages for your Comfort Z store.", noindex: true }), component: PagesAdmin });
+export const Route = createFileRoute("/admin/pages")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/pages", title: "Content pages — Deshika Admin", description: "Manage content pages for your Deshika store.", noindex: true }), component: PagesAdmin });
 
 type Page = Tables<"pages">;
 type Draft = { id?: string; title: string; slug: string; content: string; is_published: boolean };

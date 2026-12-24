@@ -5,12 +5,12 @@ import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/lib/supabase/client";
 import { seoQuery } from "@/lib/catalog.queries";
-import { DEFAULT_SEO, SEO_DESCRIPTION_MAX, SEO_KEY, SEO_TITLE_MAX } from "@/lib/seo";
+import { DEFAULT_SEO, SEO_DESCRIPTION_MAX, SEO_KEY, SEO_TITLE_MAX, SITE_URL } from "@/lib/seo";
 import { inputCls } from "@/components/AuthCard";
 
 export const Route = createFileRoute("/admin/seo")({
   staticData: { sitemap: false },
-  head: () => pageHead({ path: "/admin/seo", title: "Search settings — Comfort Z Admin", description: "Manage search settings for your Comfort Z store.", noindex: true }),
+  head: () => pageHead({ path: "/admin/seo", title: "Search settings — Deshika Admin", description: "Manage search settings for your Deshika store.", noindex: true }),
   component: SeoPage,
 });
 
@@ -51,7 +51,7 @@ function SeoPage() {
         <div className="rounded-lg border bg-background p-4">
           <p className="text-xs text-muted-foreground">Google preview</p>
           <p className="mt-1 truncate text-lg text-brand-deep">{title.trim() || DEFAULT_SEO.homeTitle}</p>
-          <p className="text-xs text-muted-foreground">comfort-z-bangladesh-boutique.lovable.app</p>
+          <p className="text-xs text-muted-foreground">{SITE_URL.replace(/^https?:\/\//, "")}</p>
           <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{description.trim() || DEFAULT_SEO.homeDescription}</p>
         </div>
       </div>

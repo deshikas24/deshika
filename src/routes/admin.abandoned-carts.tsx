@@ -8,7 +8,7 @@ import { formatBDT, variantLabel, variantPrice } from "@/lib/catalog";
 import { readCart } from "@/lib/checkout";
 
 export const Route = createFileRoute("/admin/abandoned-carts")({ staticData: { sitemap: false },
-  head: () => pageHead({ path: "/admin/abandoned-carts", title: "Abandoned carts — Comfort Z Admin", description: "Manage abandoned carts for your Comfort Z store.", noindex: true }),
+  head: () => pageHead({ path: "/admin/abandoned-carts", title: "Abandoned carts — Deshika Admin", description: "Manage abandoned carts for your Deshika store.", noindex: true }),
   component: AbandonedCartsPage,
 });
 

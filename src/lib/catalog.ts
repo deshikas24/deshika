@@ -25,5 +25,5 @@ export function featuredProducts(products: Product[]) {
 }
 /** Page title gets the store name appended; canonical/og:url point at the page itself. */
 export function catalogHead(path: string, title: string, description: string, opts: { image?: string | null | undefined; noindex?: boolean | undefined } = {}) {
-  return pageHead({ path, title: `${title} — Comfort Z`, description, image: opts.image, noindex: opts.noindex });
+  return pageHead({ path, title: `${title} — Deshika`, description, image: opts.image, noindex: opts.noindex });
 }

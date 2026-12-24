@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { passwordProblem } from '@/lib/password';
 import { pageHead } from '@/lib/seo';
 
-export const Route = createFileRoute("/account/profile")({ staticData: { sitemap: false }, head: () => pageHead({ path: '/account/profile', title: 'Profile settings — Comfort Z', description: 'Manage your Comfort Z profile, address and password.', noindex: true }), component: Profile });
+export const Route = createFileRoute("/account/profile")({ staticData: { sitemap: false }, head: () => pageHead({ path: '/account/profile', title: 'Profile settings — Deshika', description: 'Manage your Deshika profile, address and password.', noindex: true }), component: Profile });
 
 const empty: ProfileInput = { full_name: "", phone: "", address: "", city: "" };
 

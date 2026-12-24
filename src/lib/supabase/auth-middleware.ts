@@ -1,4 +1,4 @@
-// Imported with the Comfort Z code; connects to the store owner's own Supabase project.
+// Imported with the Deshika code; connects to the store owner's own Supabase project.
 import { createMiddleware } from '@tanstack/react-start'
 import { getRequest } from '@tanstack/react-start/server'
 import { createClient } from '@supabase/supabase-js'

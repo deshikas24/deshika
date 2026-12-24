@@ -27,8 +27,8 @@ export const checkoutSchema = z.object({
   receiptToken: z.string().uuid(),
 }).strict();
 export const receiptSchema = z.object({ orderId: z.string().uuid(), receiptToken: z.string().uuid() }).strict();
-export const CART_KEY = 'comfort-z-cart-v1';
-export const CHECKOUT_KEY = 'comfort-z-checkout-v1';
+export const CART_KEY = 'deshika-cart-v1';
+export const CHECKOUT_KEY = 'deshika-checkout-v1';
 export function readCart(value: string | null): CartLine[] {
   try { const result = cartSchema.safeParse(JSON.parse(value ?? '[]')); return result.success ? result.data : []; } catch { return []; }
 }

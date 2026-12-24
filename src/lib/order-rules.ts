@@ -31,9 +31,9 @@ export function pendingSales(orders: SaleLike[]) {
   return orders.filter((o) => countsAsSale(o) && o.status !== "delivered").reduce((sum, o) => sum + Number(o.total), 0);
 }
 
-/** Short order number shown to people, e.g. CZ-1001. The UUID stays the real ID. */
+/** Short order number shown to people, e.g. DK-1001. The UUID stays the real ID. */
 export function orderLabel(o: { id: string; order_number?: number | null }) {
-  return o.order_number ? `CZ-${o.order_number}` : `#${o.id.slice(0, 8)}`;
+  return o.order_number ? `DK-${o.order_number}` : `#${o.id.slice(0, 8)}`;
 }
 
 export type OrderKind = "all" | "real" | "test";

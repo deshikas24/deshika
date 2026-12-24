@@ -13,7 +13,7 @@ import { prepareFavicon } from "@/lib/favicon";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/admin/appearance")({ staticData: { sitemap: false },
-  head: () => pageHead({ path: '/admin/appearance', title: 'Appearance — Comfort Z Admin', description: 'Manage Comfort Z logos, favicon, footer description and announcements.', noindex: true }),
+  head: () => pageHead({ path: '/admin/appearance', title: 'Appearance — Deshika Admin', description: 'Manage Deshika logos, favicon, footer description and announcements.', noindex: true }),
   component: AppearancePage,
 });
 
@@ -66,7 +66,7 @@ function AppearancePage() {
   return (
     <div className="mx-auto max-w-3xl p-6">
       <h1 className="text-2xl font-bold text-brand-deep">Appearance</h1>
-      <p className="mt-1 text-sm text-muted-foreground">Change your logos, the line under the logo and the thin top bar. The home page banner is in Homepage. Store colours are fixed to the Comfort Z palette.</p>
+      <p className="mt-1 text-sm text-muted-foreground">Change your logos, the line under the logo and the thin top bar. The home page banner is in Homepage. Store colours are fixed to the Deshika palette.</p>
       <form onSubmit={save} className="mt-6 space-y-6">
         <section className="space-y-3 rounded-xl border bg-card p-5">
           <h2 className="font-semibold">Top announcement bar</h2>

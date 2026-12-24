@@ -12,8 +12,8 @@ export type HomeSection = { id: SectionId; visible: boolean };
 export type PromoBanner = { title: string; text: string; imageUrl: string | null; ctaLabel: string; ctaLink: string };
 export type HomepageSettings = { sections: HomeSection[]; promos: PromoBanner[] };
 export const DEFAULT_PROMOS: PromoBanner[] = [
-  { title: 'কিচেন এসেনশিয়ালস', text: 'রান্না হোক সহজ ও দ্রুত', imageUrl: null, ctaLabel: 'এখনই দেখুন', ctaLink: '/category/kitchen-accessories' },
-  { title: 'স্মার্ট গ্যাজেটস', text: 'প্রতিদিনের জীবন আরও স্মার্ট', imageUrl: null, ctaLabel: 'এখনই দেখুন', ctaLink: '/category/gadgets' },
+  { title: 'নতুন কালেকশন', text: 'দেশিকার নতুন পণ্য দেখুন', imageUrl: null, ctaLabel: 'এখনই দেখুন', ctaLink: '/shop' },
+  { title: 'সেরা অফার', text: 'সারা বাংলাদেশে ক্যাশ অন ডেলিভারি', imageUrl: null, ctaLabel: 'এখনই দেখুন', ctaLink: '/shop' },
 ];
 export const DEFAULT_HOMEPAGE: HomepageSettings = {
   sections: SECTION_IDS.map((id) => ({ id, visible: id !== 'offers' })),

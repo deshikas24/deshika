@@ -1,5 +1,5 @@
-/** Pure rules for the "Install Comfort Z App" banner. */
-export const INSTALL_DISMISS_KEY = "cz-install-dismissed-at";
+/** Pure rules for the "Install Deshika App" banner. */
+export const INSTALL_DISMISS_KEY = "dk-install-dismissed-at";
 export const INSTALL_SNOOZE_DAYS = 14;
 
 export type InstallPlatform = "prompt" | "ios" | "none";

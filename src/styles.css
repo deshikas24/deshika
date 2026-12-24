@@ -119,7 +119,7 @@
   --facebook: #1877F2;
   --facebook-foreground: #FFFFFF;
   --radius: 0.875rem;
-  /* Comfort Z palette — Premium Cobalt Blue + White (final). White stays dominant; cobalt marks actions and active states. */
+  /* Deshika palette — Premium Cobalt Blue + White (final). White stays dominant; cobalt marks actions and active states. */
   --background: #FFFFFF;
   --foreground: #17212B;
   --card: #FFFFFF;
@@ -248,11 +248,11 @@
 @utility shadow-lift { box-shadow: var(--shadow-lift); }
 @utility font-bn { font-family: var(--font-bn); }
 @utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
-@keyframes cz-float {
+@keyframes dk-float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-6px); }
 }
-@utility animate-float { animation: cz-float 3s ease-in-out infinite; }
+@utility animate-float { animation: dk-float 3s ease-in-out infinite; }
 
 /* Content written in the admin Pages editor */
 .cms-content h2 { @apply mt-6 mb-2 text-xl font-bold text-brand-deep; }

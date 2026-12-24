@@ -10,7 +10,7 @@ import { couponStatus, validateCoupon, type CouponForm } from "@/lib/coupons";
 import { formatBDT } from "@/lib/catalog";
 import { inputCls } from "@/components/AuthCard";
 
-export const Route = createFileRoute("/admin/coupons")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/coupons", title: "Coupons — Comfort Z Admin", description: "Manage coupons for your Comfort Z store.", noindex: true }), component: CouponsPage });
+export const Route = createFileRoute("/admin/coupons")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/coupons", title: "Coupons — Deshika Admin", description: "Manage coupons for your Deshika store.", noindex: true }), component: CouponsPage });
 
 const empty: CouponForm = { code: "", discountType: "percentage", discountValue: "", minOrder: "", expiresAt: "" };
 const statusCls = { Active: "bg-success/10 text-success", Inactive: "bg-muted text-muted-foreground", Expired: "bg-destructive/10 text-destructive" } as const;

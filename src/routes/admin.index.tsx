@@ -17,7 +17,7 @@ const searchSchema = z.object({
   to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().catch(undefined),
 });
 
-export const Route = createFileRoute("/admin/")({ staticData: { sitemap: false }, validateSearch: searchSchema, head: () => pageHead({ path: "/admin", title: "Sales dashboard — Comfort Z Admin", description: "Manage sales dashboard for your Comfort Z store.", noindex: true }), component: Dashboard });
+export const Route = createFileRoute("/admin/")({ staticData: { sitemap: false }, validateSearch: searchSchema, head: () => pageHead({ path: "/admin", title: "Sales dashboard — Deshika Admin", description: "Manage sales dashboard for your Deshika store.", noindex: true }), component: Dashboard });
 
 const card = "min-w-0 rounded-xl border border-border bg-card shadow-card";
 /** Status colours for the donut; semantic tokens only. */

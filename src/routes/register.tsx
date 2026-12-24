@@ -9,10 +9,10 @@ import { SocialLogin } from "@/components/SocialLogin";
 export const Route = createFileRoute("/register")({ staticData: { sitemap: false },
   head: () => ({
     meta: [
-      { title: "Create account — Comfort Z" },
-      { name: "description", content: "Create your Comfort Z account to shop across Bangladesh." },
-      { property: "og:title", content: "Create account — Comfort Z" },
-      { property: "og:description", content: "Create your Comfort Z account to shop across Bangladesh." },
+      { title: "Create account — Deshika" },
+      { name: "description", content: "Create your Deshika account to shop across Bangladesh." },
+      { property: "og:title", content: "Create account — Deshika" },
+      { property: "og:description", content: "Create your Deshika account to shop across Bangladesh." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -55,7 +55,7 @@ function RegisterPage() {
     );
 
   return (
-    <AuthCard title="Create your account" subtitle="Join Comfort Z in a few seconds.">
+    <AuthCard title="Create your account" subtitle="Join Deshika in a few seconds.">
       <form onSubmit={onSubmit} className="space-y-4">
         <input className={inputCls} required placeholder="Full name" autoComplete="name" aria-label="Full name" value={name} onChange={(e) => setName(e.target.value)} />
         <input className={inputCls} type="email" required placeholder="Email address" autoComplete="email" aria-label="Email address" value={email} onChange={(e) => setEmail(e.target.value)} />

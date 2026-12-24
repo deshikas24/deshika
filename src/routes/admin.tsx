@@ -11,7 +11,7 @@ export const Route = createFileRoute("/admin")({ staticData: { sitemap: "exclude
   beforeLoad: async () => {
     if (!(await currentUserIsAdmin())) throw redirect({ to: "/admin/login" });
   },
-  head: () => pageHead({ path: "/admin", title: "Admin area — Comfort Z", description: "Manage admin area for your Comfort Z store.", noindex: true }),
+  head: () => pageHead({ path: "/admin", title: "Admin area — Deshika", description: "Manage admin area for your Deshika store.", noindex: true }),
   component: AdminLayout,
 });
 

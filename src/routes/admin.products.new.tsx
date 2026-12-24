@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { ProductForm } from "@/components/admin/ProductForm";
 import { createProduct, removeStoredImages, saveVariants, resolveImageSlots } from "@/lib/product-admin.api";
 
-export const Route = createFileRoute("/admin/products/new")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/products/new", title: "Add product — Comfort Z Admin", description: "Manage add product for your Comfort Z store.", noindex: true }), component: NewProduct });
+export const Route = createFileRoute("/admin/products/new")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/products/new", title: "Add product — Deshika Admin", description: "Manage add product for your Deshika store.", noindex: true }), component: NewProduct });
 
 function NewProduct() {
   const navigate = useNavigate();

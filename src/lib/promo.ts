@@ -1,6 +1,6 @@
 export type PromoSettings = { enabled: boolean; title: string; text: string; imageUrl: string | null; buttonLabel: string; buttonLink: string };
 export const PROMO_KEY = "promo";
-export const PROMO_SEEN_KEY = "comfortz-promo-seen";
+export const PROMO_SEEN_KEY = "deshika-promo-seen";
 export const PROMO_DELAY_MS = 3000;
 export const DEFAULT_PROMO: PromoSettings = { enabled: false, title: "", text: "", imageUrl: null, buttonLabel: "", buttonLink: "" };
 

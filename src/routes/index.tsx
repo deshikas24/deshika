@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({ staticData: { sitemap: true },
     const seo = loaderData?.seo ?? DEFAULT_SEO;
     return {
       ...pageHead({ path: '/', title: seo.homeTitle, description: seo.homeDescription, image: loaderData?.heroImage }),
-      scripts: [jsonLd(organizationJsonLd(loaderData?.logoUrl ?? null)), jsonLd({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Comfort Z', url: SITE_URL })],
+      scripts: [jsonLd(organizationJsonLd(loaderData?.logoUrl ?? null)), jsonLd({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Deshika', url: SITE_URL })],
     };
   },
   errorComponent: CatalogError,
@@ -160,7 +160,7 @@ function HeroSlider({ hero, slides, current, onPick, onPause, fallbackImages }: 
           <div className="grid h-full grid-cols-2 gap-1 sm:grid-cols-4">
             {fallbackImages.map((src) => <img key={src} src={src} alt="" className="h-full w-full bg-muted object-cover" />)}
           </div>
-        ) : <div className="grid h-full place-items-center font-display text-4xl font-extrabold text-primary sm:text-6xl">Comfort<span className="text-royal">&nbsp;Z</span></div>}
+        ) : <div className="grid h-full place-items-center font-display text-4xl font-extrabold text-primary sm:text-6xl">Deshika</div>}
         {slides.length > 1 && <div className="absolute inset-x-0 bottom-3 flex justify-center gap-1.5">
           {slides.map((_, i) => (
             <button key={i} type="button" aria-label={`Show slide ${i + 1}`} aria-pressed={i === current} onClick={() => onPick(i)} className="grid size-6 place-items-center rounded-full">

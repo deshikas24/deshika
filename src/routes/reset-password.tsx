@@ -10,7 +10,7 @@ import { pageHead } from '@/lib/seo';
 
 export const Route = createFileRoute('/reset-password')({
   staticData: { sitemap: false },
-  head: () => pageHead({ path: '/reset-password', title: 'Reset password — Comfort Z', description: 'Set a new password using your secure Comfort Z recovery link.', noindex: true }),
+  head: () => pageHead({ path: '/reset-password', title: 'Reset password — Deshika', description: 'Set a new password using your secure Deshika recovery link.', noindex: true }),
   component: ResetPassword,
 });
 
@@ -36,7 +36,7 @@ function ResetPassword() {
     } catch (e) { setError(e instanceof Error ? e.message : 'Your password could not be updated.'); }
     finally { setBusy(false); }
   }
-  return <AuthCard title="Set a new password" subtitle="Choose a secure password for Comfort Z.">
+  return <AuthCard title="Set a new password" subtitle="Choose a secure password for Deshika.">
     {done ? <div role="status"><p>Your password has been updated.</p><Link to="/login" className="mt-4 block font-semibold text-royal">Log in</Link></div> : loading ? <p>Checking reset link…</p> : !recovery ? <div><p className="text-sm">This reset link is missing or expired.</p><Link to="/forgot-password" className="mt-4 block font-semibold text-royal">Request a new reset link</Link></div> : <form onSubmit={submit} className="space-y-4">
       <PasswordInput aria-label="New password" placeholder="New password" autoComplete="new-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
       <PasswordInput aria-label="Confirm new password" placeholder="Confirm new password" autoComplete="new-password" required value={confirm} onChange={(e) => setConfirm(e.target.value)} />

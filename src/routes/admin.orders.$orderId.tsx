@@ -13,7 +13,7 @@ import { formatDateTime } from "@/lib/dates";
 import { Switch } from "@/components/ui/switch";
 import { TestBadge } from "./admin.index";
 
-export const Route = createFileRoute("/admin/orders/$orderId")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/orders/$orderId", title: "Order management — Comfort Z Admin", description: "Manage order management for your Comfort Z store.", noindex: true }), component: OrderDetail });
+export const Route = createFileRoute("/admin/orders/$orderId")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/orders/$orderId", title: "Order management — Deshika Admin", description: "Manage order management for your Deshika store.", noindex: true }), component: OrderDetail });
 
 function OrderDetail() {
   const { orderId } = Route.useParams();

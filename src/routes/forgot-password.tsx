@@ -7,7 +7,7 @@ import { pageHead } from '@/lib/seo';
 
 export const Route = createFileRoute('/forgot-password')({
   staticData: { sitemap: false },
-  head: () => pageHead({ path: '/forgot-password', title: 'Forgot password — Comfort Z', description: 'Request a secure password reset link for your Comfort Z account.', noindex: true }),
+  head: () => pageHead({ path: '/forgot-password', title: 'Forgot password — Deshika', description: 'Request a secure password reset link for your Deshika account.', noindex: true }),
   component: ForgotPassword,
 });
 
@@ -25,7 +25,7 @@ function ForgotPassword() {
     } catch (e) { setError(e instanceof Error ? e.message : 'Unable to send the reset link. Please try again.'); }
     finally { setBusy(false); }
   }
-  return <AuthCard title="Forgot password?" subtitle="Reset your Comfort Z password.">
+  return <AuthCard title="Forgot password?" subtitle="Reset your Deshika password.">
     {sent ? <p role="status" className="text-sm">If an account uses this email, you’ll receive a password reset link. Check your inbox and spam folder.</p> : <form onSubmit={submit} className="space-y-4">
       <input aria-label="Email address" className={inputCls} type="email" autoComplete="email" placeholder="Email address" required value={email} onChange={(e) => setEmail(e.target.value)} />
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}

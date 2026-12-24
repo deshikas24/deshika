@@ -63,3 +63,5 @@ use the editor.
 - Public catalog/settings reads restrict active inventory and allowlisted keys; admins retain full role-gated reads.
 - Pages CI opts into Nitro cloudflare-pages; Lovable keeps its pinned target, preserving both hosts.
 - Orders are soft-deleted via orders.deleted_at (admin column grant + RLS); every admin/customer order read and best_selling filters deleted_at IS NULL, and hard DELETE is admin-only for binned rows; keeps removals reversible.
+- Site address: `VITE_SITE_URL` → SITE_URL (seo.ts); robots.txt is a server route.
+- First-admin email: admin-owner.ts and claim_first_admin SQL must match.

@@ -33,7 +33,7 @@ export function ProductCard({ product, category }: { product: Product; category?
     </div>
     <div className="flex flex-1 flex-col p-3 sm:p-3.5">
       <Link to="/product/$slug" params={{ slug: product.slug }} className="flex flex-1 flex-col">
-        <p className="truncate text-[10px] font-semibold uppercase tracking-wider text-royal">{category ?? 'Comfort Z'}</p>
+        <p className="truncate text-[10px] font-semibold uppercase tracking-wider text-royal">{category ?? 'Deshika'}</p>
         <h3 className="mt-0.5 line-clamp-2 min-h-9 text-[13px] font-bold leading-[1.35] text-foreground transition-colors group-hover:text-royal sm:text-sm">{product.name}</h3>
         {rating && <p className="mt-1 flex items-center gap-1 text-[11px] text-muted-foreground" aria-label={`Rated ${rating.avg} out of 5 from ${rating.count} reviews`}><Star className="size-3 fill-orange text-orange" /><span className="font-semibold text-foreground">{rating.avg.toFixed(1)}</span>({rating.count})</p>}
         <div className="mt-auto flex flex-wrap items-baseline gap-x-2 pt-2">

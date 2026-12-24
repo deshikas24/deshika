@@ -13,7 +13,7 @@ export const Route = createFileRoute("/account")({ staticData: { sitemap: "exclu
     const { data } = await supabase.auth.getUser();
     if (!data.user) throw redirect({ to: "/login" });
   },
-  head: () => pageHead({ path: "/account", title: "Account area — Comfort Z", description: "View account area for your Comfort Z account.", noindex: true }),
+  head: () => pageHead({ path: "/account", title: "Account area — Deshika", description: "View account area for your Deshika account.", noindex: true }),
   component: AccountLayout,
 });
 

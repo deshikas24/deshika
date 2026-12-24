@@ -34,9 +34,9 @@ export function buildWebManifest(faviconUrl: string | null) {
     { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
   ];
   return {
-    name: 'Comfort Z',
-    short_name: 'Comfort Z',
-    description: 'Smart gadgets and home essentials, delivered across Bangladesh.',
+    name: 'Deshika',
+    short_name: 'Deshika',
+    description: 'Deshika (দেশিকা) — online shopping, delivered across Bangladesh.',
     start_url: '/',
     scope: '/',
     display: 'standalone',

@@ -12,8 +12,8 @@ export const Route = createFileRoute('/page/$slug')({ staticData: { sitemap: tru
     return page;
   },
   head: ({ loaderData, params }) => loaderData
-    ? catalogHead(`/page/${loaderData.slug}`, loaderData.title, snippet(loaderData.content.replace(/<[^>]+>/g, ' ')) || `${loaderData.title} for Comfort Z shoppers.`)
-    : catalogHead(`/page/${params.slug}`, 'Page unavailable', 'This Comfort Z page is not available.', { noindex: true }),
+    ? catalogHead(`/page/${loaderData.slug}`, loaderData.title, snippet(loaderData.content.replace(/<[^>]+>/g, ' ')) || `${loaderData.title} for Deshika shoppers.`)
+    : catalogHead(`/page/${params.slug}`, 'Page unavailable', 'This Deshika page is not available.', { noindex: true }),
   errorComponent: CatalogError,
   notFoundComponent: CatalogNotFound,
   component: CmsPage,

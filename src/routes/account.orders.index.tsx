@@ -9,7 +9,7 @@ import { PAYMENT_LABELS } from "@/lib/shipping";
 import { formatDate } from "@/lib/dates";
 import { orderLabel, statusStyles } from "@/lib/admin";
 
-export const Route = createFileRoute("/account/orders/")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/account/orders", title: "My orders — Comfort Z", description: "View my orders for your Comfort Z account.", noindex: true }), component: MyOrders });
+export const Route = createFileRoute("/account/orders/")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/account/orders", title: "My orders — Deshika", description: "View my orders for your Deshika account.", noindex: true }), component: MyOrders });
 
 function MyOrders() {
   const { user } = useAuth();

@@ -12,7 +12,7 @@ export const Route = createFileRoute('/category/$slug')({ staticData: { sitemap:
     if (!category) throw notFound();
     return category;
   },
-  head: ({ loaderData, params }) => catalogHead(`/category/${params.slug}`, loaderData?.name ?? 'Category unavailable', snippet(loaderData?.description) || `Shop ${loaderData?.name ?? 'the Comfort Z'} collection at Comfort Z. Prices in BDT.`, { image: loaderData?.image_url, noindex: !loaderData }),
+  head: ({ loaderData, params }) => catalogHead(`/category/${params.slug}`, loaderData?.name ?? 'Category unavailable', snippet(loaderData?.description) || `Shop ${loaderData?.name ?? 'the Deshika'} collection at Deshika. Prices in BDT.`, { image: loaderData?.image_url, noindex: !loaderData }),
   errorComponent: CatalogError,
   notFoundComponent: CatalogNotFound,
   component: CategoryPage,
@@ -23,5 +23,5 @@ function CategoryPage() {
   const category = data.categories.find(c => c.slug === slug);
   if (!category) return <CatalogNotFound />;
   const products = selectProducts(data.products, category.id);
-  return <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-9"><p className="text-[11px] font-semibold uppercase tracking-wider text-primary">The Comfort Z collection</p><h1 className="mt-1.5 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{category.name}</h1>{category.description && <p className="mb-5 mt-2 max-w-2xl text-sm text-muted-foreground">{category.description}</p>}<CategoryNav categories={data.categories} current={slug} /><p className="my-4 text-xs text-muted-foreground">{products.length} products</p><CatalogGrid products={products} categories={data.categories} /></section>;
+  return <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-9"><p className="text-[11px] font-semibold uppercase tracking-wider text-primary">The Deshika collection</p><h1 className="mt-1.5 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{category.name}</h1>{category.description && <p className="mb-5 mt-2 max-w-2xl text-sm text-muted-foreground">{category.description}</p>}<CategoryNav categories={data.categories} current={slug} /><p className="my-4 text-xs text-muted-foreground">{products.length} products</p><CatalogGrid products={products} categories={data.categories} /></section>;
 }

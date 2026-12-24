@@ -9,7 +9,7 @@ import { SHIPPING_KEY, DEFAULT_SHIPPING, type ShippingSettings, type AccountType
 import { inputCls } from "@/components/AuthCard";
 import { Switch } from "@/components/ui/switch";
 
-export const Route = createFileRoute("/admin/shipping")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/shipping", title: "Payment and delivery settings — Comfort Z Admin", description: "Manage payment and delivery settings for your Comfort Z store.", noindex: true }), component: PaymentSettingsPage });
+export const Route = createFileRoute("/admin/shipping")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/shipping", title: "Payment and delivery settings — Deshika Admin", description: "Manage payment and delivery settings for your Deshika store.", noindex: true }), component: PaymentSettingsPage });
 
 type Form = Omit<ShippingSettings, "insideDhaka" | "outsideDhaka" | "bkashFeePercent"> & { insideDhaka: string; outsideDhaka: string; bkashFeePercent: string };
 const toForm = (s: ShippingSettings): Form => ({ ...s, insideDhaka: String(s.insideDhaka), outsideDhaka: String(s.outsideDhaka), bkashFeePercent: String(s.bkashFeePercent) });

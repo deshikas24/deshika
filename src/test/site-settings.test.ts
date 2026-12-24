@@ -15,7 +15,7 @@ describe("storefront settings", () => {
   });
   it("banner button only links to this site or https", () => {
     expect(safeLink("/shop?sort=deals")).toBe("/shop?sort=deals");
-    expect(safeLink("https://comfortz.xyz/landing/x")).toBe("https://comfortz.xyz/landing/x");
+    expect(safeLink("https://deshika.xyz/landing/x")).toBe("https://deshika.xyz/landing/x");
     expect(safeLink("javascript:alert(1)")).toBe("/shop");
     expect(safeLink("//evil.com")).toBe("/shop");
     expect(normalizeStorefront({}).heroCtaLink).toBe("/shop");

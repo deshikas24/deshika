@@ -8,7 +8,7 @@ import { activeTags } from '@/lib/tracking-settings';
 import { Button } from './ui/button';
 import { Switch } from './ui/switch';
 
-export const OPEN_COOKIE_SETTINGS = 'comfort-z-open-cookie-settings';
+export const OPEN_COOKIE_SETTINGS = 'deshika-open-cookie-settings';
 
 export function TrackingManager() {
   const { data } = useQuery(trackingQuery);
@@ -47,7 +47,7 @@ export function TrackingManager() {
   const usesCookies = !!tags && (tags.meta || tags.ga4 || tags.gtm || tags.tiktok || tags.custom);
   const decide = (choices: { analytics: boolean; advertising: boolean }) => { saveConsent(choices); setShow(false); setDetails(false); };
   return <div ref={panel} tabIndex={-1} role="region" aria-label="Cookie settings" className="fixed inset-x-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-xl rounded-xl border bg-card p-5 text-sm shadow-lg outline-none md:bottom-3">
-    <p className="font-bold text-brand-deep">Your privacy on Comfort Z</p>
+    <p className="font-bold text-brand-deep">Your privacy on Deshika</p>
     <p className="mt-2 text-muted-foreground">We count visits without cookies.{usesCookies && ' If you accept, we also use cookies to measure how the shop is used and to measure and improve our ads.'} <Link to="/privacy" className="underline">Privacy policy</Link></p>
     {details && <div className="mt-4 space-y-3 rounded-lg border bg-background p-3">
       {gpc && <p className="text-xs font-medium text-brand-deep">Your browser's privacy signal (Global Privacy Control) is on, so these stay off.</p>}

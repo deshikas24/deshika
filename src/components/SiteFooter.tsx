@@ -40,10 +40,10 @@ export function SiteFooter() {
     <footer className="mt-10 border-t border-primary-border bg-tint text-foreground">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-9 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          {footerLogo ? <img src={footerLogo} alt="Comfort Z" className="h-12 max-w-[180px] object-contain" /> : <p className="font-display text-xl font-extrabold">Comfort<span className="text-primary"> Z</span></p>}
+          {footerLogo ? <img src={footerLogo} alt="Deshika" className="h-12 max-w-[180px] object-contain" /> : <p className="font-display text-xl font-extrabold">Deshika</p>}
           {hydrated && settings?.footerDescription && <p className="mt-3 max-w-xs font-bn text-xs leading-6 text-muted-foreground sm:text-sm">{settings.footerDescription}</p>}
           <ul className="mt-4 flex gap-2">
-            <li><a href="tel:01897174887" aria-label="Call Comfort Z" title="Call Comfort Z" className="grid size-9 place-items-center rounded-full border border-primary-border bg-card text-primary transition-colors hover:bg-primary hover:text-primary-foreground"><Phone className="size-4" /></a></li>
+            {hydrated && support?.phone && <li><a href={`tel:${support.phone}`} aria-label="Call Deshika" title="Call Deshika" className="grid size-9 place-items-center rounded-full border border-primary-border bg-card text-primary transition-colors hover:bg-primary hover:text-primary-foreground"><Phone className="size-4" /></a></li>}
             {socials.map((k) => <li key={k}><a href={support?.[k]} target="_blank" rel="noopener noreferrer" aria-label={SOCIAL_ICONS[k].label} className="grid size-9 place-items-center rounded-full border border-primary-border bg-card text-primary transition-colors hover:bg-primary hover:text-primary-foreground"><svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true"><path d={SOCIAL_ICONS[k].path} /></svg></a></li>)}
           </ul>
         </div>
@@ -76,7 +76,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-primary-border">
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-2 px-4 py-4 text-xs text-muted-foreground sm:flex-row sm:justify-between sm:px-6">
-          <p>© {new Date().getFullYear()} Comfort Z. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Deshika. All rights reserved.</p>
         </div>
       </div>
     </footer>
@@ -88,14 +88,14 @@ export function MinimalFooter() {
   return (
     <footer className="mt-10 border-t bg-background text-brand-deep">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-2 px-4 py-6 text-sm sm:flex-row sm:justify-between">
-        <p className="font-display font-extrabold">Comfort<span className="text-primary"> Z</span></p>
+        <p className="font-display font-extrabold">Deshika</p>
         <nav className="flex flex-wrap justify-center gap-x-5 opacity-80">
           <Link to="/shop" className="inline-block py-2 hover:underline">Shop</Link>
           <Link to="/contact" className="inline-block py-2 hover:underline">Contact</Link>
           <Link to="/privacy" className="inline-block py-2 hover:underline">Privacy</Link>
           <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS))} className="inline-block py-2 hover:underline">Cookie settings</button>
         </nav>
-        <p className="text-xs opacity-70">© {new Date().getFullYear()} Comfort Z</p>
+        <p className="text-xs opacity-70">© {new Date().getFullYear()} Deshika</p>
       </div>
     </footer>
   );

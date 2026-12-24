@@ -10,7 +10,7 @@ import { CatalogError } from '@/components/CatalogGrid';
 
 export const Route = createFileRoute('/cart')({ staticData: { sitemap: false },
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogQuery),
-  head: () => catalogHead('/cart', 'Your cart', 'Review your Comfort Z cart before Cash on Delivery checkout.', { noindex: true }),
+  head: () => catalogHead('/cart', 'Your cart', 'Review your Deshika cart before Cash on Delivery checkout.', { noindex: true }),
   errorComponent: CatalogError,
   component: CartPage,
 });

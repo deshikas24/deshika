@@ -12,8 +12,8 @@ export const SHIPPING_KEY = 'shipping';
 export const DEFAULT_SHIPPING: ShippingSettings = {
   insideDhaka: 70, outsideDhaka: 130,
   codEnabled: true, codNote: 'Pay when your order arrives.',
-  bkashEnabled: true, bkashType: 'personal', bkashNumber: '01897174887', bkashNote: '', bkashFeePercent: 0,
-  nagadEnabled: true, nagadType: 'personal', nagadNumber: '01897174887', nagadNote: '',
+  bkashEnabled: true, bkashType: 'personal', bkashNumber: '', bkashNote: '', bkashFeePercent: 0,
+  nagadEnabled: true, nagadType: 'personal', nagadNumber: '', nagadNote: '',
 };
 export const PAYMENT_LABELS: Record<string, string> = { cash_on_delivery: 'Cash on Delivery', bkash: 'bKash', nagad: 'Nagad' };
 export const AREA_LABELS: Record<string, string> = { inside_dhaka: 'Inside Dhaka', outside_dhaka: 'Outside Dhaka' };

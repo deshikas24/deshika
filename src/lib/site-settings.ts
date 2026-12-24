@@ -27,14 +27,14 @@ export const DEFAULT_ANNOUNCEMENTS = ["সারা বাংলাদেশে 
 
 /** Shown on the banner when the matching text is left empty in Admin → Homepage. */
 export const HERO_FALLBACK = {
-  title: "স্মার্ট গ্যাজেট ও হোম এসেনশিয়ালস, এক জায়গায়",
+  title: "দেশিকা — আপনার পছন্দের সব পণ্য, এক জায়গায়",
   subtitle: "আসল পণ্য, সাশ্রয়ী দাম আর সারা বাংলাদেশে দ্রুত ক্যাশ অন ডেলিভারি।",
   ctaLabel: "এখনই কিনুন",
 };
 
 export const DEFAULT_STOREFRONT: StorefrontSettings = {
   announcementItems: DEFAULT_ANNOUNCEMENTS,
-  tagline: "Smart gadgets & home essentials",
+  tagline: "Online shopping in Bangladesh",
   heroEyebrow: "",
   heroTitle: HERO_FALLBACK.title,
   heroSubtitle: HERO_FALLBACK.subtitle,

@@ -1,15 +1,16 @@
 import type { Product } from './catalog';
 
-export const SITE_URL = 'https://comfort-z-bangladesh-boutique.lovable.app';
-export const SITE_NAME = 'Comfort Z';
+/** Public address of the store. Set VITE_SITE_URL at build time on your own host. */
+export const SITE_URL = String(import.meta.env['VITE_SITE_URL'] || 'https://deshika.pages.dev').replace(/\/+$/, '');
+export const SITE_NAME = 'Deshika';
 export const SEO_KEY = 'seo';
 export const SEO_TITLE_MAX = 70;
 export const SEO_DESCRIPTION_MAX = 170;
 
 export type SeoSettings = { homeTitle: string; homeDescription: string };
 export const DEFAULT_SEO: SeoSettings = {
-  homeTitle: 'Comfort Z — Everyday comfort in Bangladesh',
-  homeDescription: "Comfort Z — Bangladesh's online shop for smart gadgets, kitchen & home accessories, and baby products. Cash on Delivery available all over Bangladesh.",
+  homeTitle: 'Deshika (দেশিকা) — Online shopping in Bangladesh',
+  homeDescription: "Deshika (দেশিকা) — your online shop in Bangladesh. Quality products with Cash on Delivery all over Bangladesh.",
 };
 
 const clean = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '');

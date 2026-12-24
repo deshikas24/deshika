@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { supabase } from "@/lib/supabase/client";
 import { AuthCard, btnCls, inputCls } from "@/components/AuthCard";
 import { createFirstAdmin, getAdminSetupStatus } from "@/lib/admin.functions";
+import { OWNER_ADMIN_EMAIL } from "@/lib/admin-owner";
 
 export const Route = createFileRoute("/admin_/setup")({ staticData: { sitemap: false },
   beforeLoad: async () => {
@@ -13,10 +14,10 @@ export const Route = createFileRoute("/admin_/setup")({ staticData: { sitemap: f
   },
   head: () => ({
     meta: [
-      { title: "Admin setup — Comfort Z" },
-      { name: "description", content: "Create the first Comfort Z admin account." },
-      { property: "og:title", content: "Admin setup — Comfort Z" },
-      { property: "og:description", content: "Create the first Comfort Z admin account." },
+      { title: "Admin setup — Deshika" },
+      { name: "description", content: "Create the first Deshika admin account." },
+      { property: "og:title", content: "Admin setup — Deshika" },
+      { property: "og:description", content: "Create the first Deshika admin account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -29,7 +30,7 @@ function AdminSetup() {
   const navigate = useNavigate();
   const create = useServerFn(createFirstAdmin);
   const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(OWNER_ADMIN_EMAIL);
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState<string | null>(null);

@@ -24,7 +24,7 @@ describe('tracking settings', () => {
 });
 
 describe('server event payloads', () => {
-  const ctx: EventContext = { eventName: 'Purchase', eventId: 'purchase-abc', eventTime: 1_800_000_000, url: 'https://comfortz.xyz/order-success/abc', ip: '1.2.3.4', userAgent: 'UA', fbp: 'fb.1.1.1', items: [{ id: 'p1', name: 'Chopper', price: 890, quantity: 2 }], value: 1850, orderId: 'abc' };
+  const ctx: EventContext = { eventName: 'Purchase', eventId: 'purchase-abc', eventTime: 1_800_000_000, url: 'https://deshika.xyz/order-success/abc', ip: '1.2.3.4', userAgent: 'UA', fbp: 'fb.1.1.1', items: [{ id: 'p1', name: 'Chopper', price: 890, quantity: 2 }], value: 1850, orderId: 'abc' };
   it('normalises Bangladeshi phones to +880 format', () => {
     expect(normalizeBdPhone('01711-111111')).toBe('+8801711111111');
     expect(normalizeBdPhone('+8801711111111')).toBe('+8801711111111');

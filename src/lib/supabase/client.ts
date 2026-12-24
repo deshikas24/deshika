@@ -1,4 +1,4 @@
-// Imported with the Comfort Z code; connects to the store owner's own Supabase project.
+// Imported with the Deshika code; connects to the store owner's own Supabase project.
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 import { brokeredPreviewStorage } from './previewAuthStorage';

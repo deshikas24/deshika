@@ -11,7 +11,7 @@ import { formatDateTime } from "@/lib/dates";
 import { orderLabel, statusStyles } from "@/lib/admin";
 import { ReturnRequestBox } from "@/components/ReturnRequestBox";
 
-export const Route = createFileRoute("/account/orders/$orderId")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/account/orders/$orderId", title: "Your order details — Comfort Z", description: "View your order details for your Comfort Z account.", noindex: true }), component: MyOrder });
+export const Route = createFileRoute("/account/orders/$orderId")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/account/orders/$orderId", title: "Your order details — Deshika", description: "View your order details for your Deshika account.", noindex: true }), component: MyOrder });
 
 function MyOrder() {
   const { orderId } = Route.useParams();

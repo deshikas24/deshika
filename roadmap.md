@@ -1,14 +1,19 @@
-# Import into this project
-- [x] Copy the Comfort Z code from the uploaded zip.
-- [ ] Connect a backend: owner must choose (original Supabase project zqynmepgfvcqwmvsmcwr, a new Supabase project, or Lovable Cloud) and supply the keys.
-- [ ] Create the product-images and product-videos storage buckets if the backend is new (not in the migrations).
-- [ ] Add this project's URLs to the auth redirect allowlist (/login, /reset-password).
+# Deshika setup (new Supabase project)
+- [x] Import the store code; connect the owner's new Supabase project.
+- [x] Apply the full original database setup (22 tables, functions, access rules) without the old sample catalogue.
+- [x] Create public product-images and product-videos buckets with admin-only uploads.
+- [x] Rebrand everything to Deshika (দেশিকা); remove the old store's phone numbers and sample data.
+- [x] First admin limited to deshikas24@gmail.com; admins land on /admin after login.
+- [x] Cloudflare Pages build (bun run build:pages) and VITE_SITE_URL for the public address.
+- [ ] Owner: create the admin at /admin/setup; set bKash/Nagad numbers and support phone in Admin.
+- [ ] Owner: add the final site address (/login, /reset-password) to Supabase Auth redirect URLs; set VITE_SITE_URL.
+- [ ] Domain: complete the connection when the owner sends the domain message.
 
 # Meta tracking repair (prompt 61)
 - [x] Inspect live CSP, configured Pixel/CAPI and consent behavior without relaxing permission; no CSP observed on Lovable, private CAPI token present and recent cart/checkout logs successful.
 - [x] Repair post-acceptance PageView, preserve existing Pixel SDK and avoid marking blocked purchases as dispatched; 15 tracking tests pass and local consent PageView observed.
-- [x] Check live Cloudflare store (comfort-z-bangladesh-boutique.pages.dev): no CSP header; consent loads Pixel, but Meta refuses Pixel 1815155649079079 on this domain due to traffic permissions, so no events are sent.
-- [ ] Owner: allow comfort-z-bangladesh-boutique.pages.dev in Meta Events Manager → Pixel settings → Traffic permissions; then re-verify PageView/Purchase receipt with a safe authorized test order.
+- [x] Check live Cloudflare store (the old store's Pages address): no CSP header; consent loads Pixel, but Meta refuses Pixel 1815155649079079 on this domain due to traffic permissions, so no events are sent.
+- [ ] Owner: allow the old store's Pages address in Meta Events Manager → Pixel settings → Traffic permissions; then re-verify PageView/Purchase receipt with a safe authorized test order.
 
 # Cloudflare Pages server deployment (prompt 48)
 - [x] Add an opt-in Cloudflare Pages server build without changing Lovable publishing.
@@ -118,4 +123,4 @@
 # Category slider, Help Center, install banner (prompt 42)
 - [x] Category circles: one clean white style with round border; auto-slide plus touch/mouse drag.
 - [x] Help Center button opens upward into coloured Call, WhatsApp and Facebook buttons; icon turns into ×.
-- [x] "Comfort Z App" install banner with Install and × (hidden 14 days after dismiss, hidden once installed).
+- [x] "the original store App" install banner with Install and × (hidden 14 days after dismiss, hidden once installed).

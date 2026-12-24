@@ -25,7 +25,7 @@ import { LandingSettingsPanel } from "@/components/admin/LandingSettingsPanel";
 import { LandingSections } from "@/components/LandingSections";
 import { RelatedProductsSection } from "@/components/LandingExtraBlocks";
 
-export const Route = createFileRoute("/admin/landing-pages/$id")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/landing-pages/$id", title: "Landing page editor — Comfort Z Admin", description: "Manage landing page editor for your Comfort Z store.", noindex: true }), component: Editor });
+export const Route = createFileRoute("/admin/landing-pages/$id")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/landing-pages/$id", title: "Landing page editor — Deshika Admin", description: "Manage landing page editor for your Deshika store.", noindex: true }), component: Editor });
 
 type Draft = { key: string; id?: string; type: SectionType; content: unknown };
 type EditorTab = "sections" | "settings" | "preview";

@@ -9,7 +9,7 @@ import { catalogQuery } from "@/lib/catalog.queries";
 import { defaultContent, landingSlug } from "@/lib/landing";
 import { ConfirmButton } from "@/components/admin/ConfirmButton";
 
-export const Route = createFileRoute("/admin/landing-pages/")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/landing-pages", title: "Landing pages — Comfort Z Admin", description: "Manage landing pages for your Comfort Z store.", noindex: true }), component: LandingList });
+export const Route = createFileRoute("/admin/landing-pages/")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/landing-pages", title: "Landing pages — Deshika Admin", description: "Manage landing pages for your Deshika store.", noindex: true }), component: LandingList });
 const field = "w-full rounded-lg border border-input bg-background px-3 py-2.5 text-base outline-none focus:ring-2 focus:ring-ring sm:text-sm";
 
 function LandingList() {

@@ -7,7 +7,7 @@ import { orderLabel } from "@/lib/admin";
 import { formatDate } from "@/lib/dates";
 import { RETURN_STATUSES, returnStatusStyles } from "@/lib/returns";
 
-export const Route = createFileRoute("/admin/returns")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/returns", title: "Return requests — Comfort Z Admin", description: "Manage return requests for your Comfort Z store.", noindex: true }), component: ReturnsAdmin });
+export const Route = createFileRoute("/admin/returns")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/returns", title: "Return requests — Deshika Admin", description: "Manage return requests for your Deshika store.", noindex: true }), component: ReturnsAdmin });
 
 function ReturnsAdmin() {
   const qc = useQueryClient();

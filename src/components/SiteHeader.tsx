@@ -67,13 +67,13 @@ export function SiteHeader() {
   const logout = async () => { setMenuOpen(false); await signOut(); navigate({ to: "/login", replace: true }); };
 
   const logo = (
-    <Link to="/" className="flex min-w-0 shrink-0 items-center" aria-label="Comfort Z home">
+    <Link to="/" className="flex min-w-0 shrink-0 items-center" aria-label="Deshika home">
       {storefront?.logoUrl ? (
         <span className="flex items-center">
-          <img src={storefront.logoUrl} alt="Comfort Z" className={`w-auto max-w-[150px] object-contain transition-[height] duration-200 ${scrolled ? "h-10 sm:h-11" : "h-11 sm:h-12"}`} />
+          <img src={storefront.logoUrl} alt="Deshika" className={`w-auto max-w-[150px] object-contain transition-[height] duration-200 ${scrolled ? "h-10 sm:h-11" : "h-11 sm:h-12"}`} />
         </span>
       ) : (
-        <span className="font-display text-lg font-extrabold tracking-tight text-foreground sm:text-xl">Comfort<span className="text-primary">&nbsp;Z</span></span>
+        <span className="font-display text-lg font-extrabold tracking-tight text-foreground sm:text-xl">Deshika</span>
       )}
     </Link>
   );
@@ -92,7 +92,7 @@ export function SiteHeader() {
               <button type="button" className={`${actionCls} -ml-1 md:hidden`} aria-label="Open menu"><Menu className="size-5" strokeWidth={1.75} /></button>
             </SheetTrigger>
             <SheetContent side="left" className="w-[86vw] max-w-sm overflow-y-auto p-0">
-              <SheetHeader className="border-b px-5 py-4 text-left"><SheetTitle className="text-lg font-extrabold text-primary">Comfort Z</SheetTitle></SheetHeader>
+              <SheetHeader className="border-b px-5 py-4 text-left"><SheetTitle className="text-lg font-extrabold text-primary">Deshika</SheetTitle></SheetHeader>
               <nav aria-label="Mobile" className="px-3 py-3">
                 <ul className="space-y-0.5">
                   {NAV.map((n) => (

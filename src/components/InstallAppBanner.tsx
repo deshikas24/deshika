@@ -9,7 +9,7 @@ import { INSTALL_DISMISS_KEY, isIosSafari, shouldShowInstallBanner, type Install
 
 type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
 
-/** Top banner inviting shoppers to install the Comfort Z App (Chrome/Android prompt, iPhone instructions). */
+/** Top banner inviting shoppers to install the Deshika App (Chrome/Android prompt, iPhone instructions). */
 export function InstallAppBanner({ initialIcon }: { initialIcon?: string | null | undefined }) {
   const path = useRouterState({ select: (r) => r.location.pathname });
   const { data: storefront } = useQuery(storefrontQuery);
@@ -36,7 +36,7 @@ export function InstallAppBanner({ initialIcon }: { initialIcon?: string | null 
   const dismiss = () => { const now = Date.now(); localStorage.setItem(INSTALL_DISMISS_KEY, String(now)); setDismissedAt(now); };
   const install = async () => {
     if (platform === "ios" || !deferred) {
-      toast("Install Comfort Z", { description: "Tap the Share button, then “Add to Home Screen”.", duration: 8000 });
+      toast("Install Deshika", { description: "Tap the Share button, then “Add to Home Screen”.", duration: 8000 });
       return;
     }
     await deferred.prompt();
@@ -48,10 +48,10 @@ export function InstallAppBanner({ initialIcon }: { initialIcon?: string | null 
   return (
     <div aria-hidden={!visible} className={`grid overflow-hidden bg-card transition-[grid-template-rows,opacity] duration-300 ease-out ${visible ? "grid-rows-[1fr] border-b border-border opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
       <div className="min-h-0">
-        <div role="region" aria-label="Install the Comfort Z App" className="container mx-auto flex items-center gap-3 px-4 py-2.5">
+        <div role="region" aria-label="Install the Deshika App" className="container mx-auto flex items-center gap-3 px-4 py-2.5">
           <img src={iconSrc} alt="" width={40} height={40} className="size-10 shrink-0 rounded-xl border border-border bg-card object-contain p-0.5 shadow-card" />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-bold text-foreground">Comfort Z App</p>
+            <p className="truncate text-sm font-bold text-foreground">Deshika App</p>
             <p className="truncate text-xs text-muted-foreground">দ্রুত অর্ডার করুন — এক ট্যাপে খুলুন</p>
           </div>
           <Button size="sm" className="shrink-0 rounded-full px-4" onClick={install} tabIndex={visible ? 0 : -1}><Download />Install</Button>

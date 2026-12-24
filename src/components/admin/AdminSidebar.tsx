@@ -70,13 +70,13 @@ export function AdminSidebar() {
         <div className="flex items-center gap-2.5 px-2 py-2">
           {logoUrl && !collapsed ? (
             <div className="min-w-0 leading-tight">
-              <span className="inline-flex rounded-lg bg-card px-2 py-1"><img src={logoUrl} alt="Comfort Z" className="h-7 max-w-[130px] object-contain" /></span>
+              <span className="inline-flex rounded-lg bg-card px-2 py-1"><img src={logoUrl} alt="Deshika" className="h-7 max-w-[130px] object-contain" /></span>
               <p className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-sidebar-foreground/70">Admin Panel</p>
             </div>
           ) : (
             <>
               <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sidebar-primary text-xs font-extrabold text-sidebar-primary-foreground">CZ</div>
-              {!collapsed && <div className="leading-tight"><p className="font-extrabold text-sidebar-foreground">Comfort Z</p><p className="text-[11px] text-sidebar-foreground/70">Admin Panel</p></div>}
+              {!collapsed && <div className="leading-tight"><p className="font-extrabold text-sidebar-foreground">Deshika</p><p className="text-[11px] text-sidebar-foreground/70">Admin Panel</p></div>}
             </>
           )}
           {isMobile && openMobile && (

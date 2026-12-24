@@ -15,7 +15,7 @@ import { slugify } from "@/lib/product-admin";
 import { validateCategoryIcon } from "@/lib/category-admin";
 
 export const Route = createFileRoute("/admin/categories")({ staticData: { sitemap: false },
-  head: () => pageHead({ path: "/admin/categories", title: "Categories — Comfort Z Admin", description: "Manage categories for your Comfort Z store.", noindex: true }),
+  head: () => pageHead({ path: "/admin/categories", title: "Categories — Deshika Admin", description: "Manage categories for your Deshika store.", noindex: true }),
   component: CategoriesPage,
 });
 

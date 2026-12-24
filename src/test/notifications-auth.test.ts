@@ -42,6 +42,6 @@ describe("new order alerts", () => {
     expect(newOrdersSince([o(1007), o(1005), o(1006)], 1005).map((x) => x.order_number)).toEqual([1006, 1007]);
   });
   it("shows the short order number and amount", () => {
-    expect(orderAlertText(o(1006))).toEqual({ title: "New order CZ-1006", body: "Rahim · ৳1,250" });
+    expect(orderAlertText(o(1006))).toEqual({ title: "New order DK-1006", body: "Rahim · ৳1,250" });
   });
 });

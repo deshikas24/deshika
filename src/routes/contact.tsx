@@ -14,7 +14,7 @@ export const contactSchema = z.object({
 });
 
 export const Route = createFileRoute("/contact")({ staticData: { sitemap: true },
-  head: () => catalogHead("/contact", "Contact us", "Questions about an order or a product? Send Comfort Z a message."),
+  head: () => catalogHead("/contact", "Contact us", "Questions about an order or a product? Send Deshika a message."),
   component: ContactPage,
 });
 

@@ -7,10 +7,10 @@ import { currentUserIsAdmin } from "@/lib/admin";
 export const Route = createFileRoute("/admin_/login")({ staticData: { sitemap: false },
   head: () => ({
     meta: [
-      { title: "Admin login — Comfort Z" },
-      { name: "description", content: "Sign in to the Comfort Z admin panel." },
-      { property: "og:title", content: "Admin login — Comfort Z" },
-      { property: "og:description", content: "Sign in to the Comfort Z admin panel." },
+      { title: "Admin login — Deshika" },
+      { name: "description", content: "Sign in to the Deshika admin panel." },
+      { property: "og:title", content: "Admin login — Deshika" },
+      { property: "og:description", content: "Sign in to the Deshika admin panel." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },

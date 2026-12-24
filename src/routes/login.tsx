@@ -11,10 +11,10 @@ import { Button } from '@/components/ui/button';
 export const Route = createFileRoute("/login")({ staticData: { sitemap: false },
   head: () => ({
     meta: [
-      { title: "Log in — Comfort Z" },
-      { name: "description", content: "Log in to your Comfort Z account." },
-      { property: "og:title", content: "Log in — Comfort Z" },
-      { property: "og:description", content: "Log in to your Comfort Z account." },
+      { title: "Log in — Deshika" },
+      { name: "description", content: "Log in to your Deshika account." },
+      { property: "og:title", content: "Log in — Deshika" },
+      { property: "og:description", content: "Log in to your Deshika account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -60,7 +60,7 @@ function LoginPage() {
       </form>
       <SocialLogin />
       <p className="mt-6 text-center text-sm text-muted-foreground">
-        New to Comfort Z? <Link to="/register" className="font-semibold text-brand-deep hover:text-primary">Create an account</Link>
+        New to Deshika? <Link to="/register" className="font-semibold text-brand-deep hover:text-primary">Create an account</Link>
       </p>
     </AuthCard>
   );

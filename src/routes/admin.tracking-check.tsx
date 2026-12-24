@@ -9,7 +9,7 @@ import { formatDateTime } from "@/lib/dates";
 import { StatusBadge, type LogRow } from "@/components/admin/TrackingBits";
 import { logQuery } from "./admin.tracking";
 
-export const Route = createFileRoute("/admin/tracking-check")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/tracking-check", title: "Tracking check — Comfort Z Admin", description: "Manage tracking check for your Comfort Z store.", noindex: true }), component: TrackingCheck });
+export const Route = createFileRoute("/admin/tracking-check")({ staticData: { sitemap: false }, head: () => pageHead({ path: "/admin/tracking-check", title: "Tracking check — Deshika Admin", description: "Manage tracking check for your Deshika store.", noindex: true }), component: TrackingCheck });
 
 const DAY = 86_400_000;
 

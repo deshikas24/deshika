@@ -14,7 +14,7 @@ describe("SEO rules", () => {
     expect(normalizeSeo({ homeTitle: "Eid Sale" }).homeTitle).toBe("Eid Sale");
   });
   it("product SEO title overrides the default only when filled in", () => {
-    expect(productSeo(product).title).toBe("Cotton Tee — Comfort Z");
+    expect(productSeo(product).title).toBe("Cotton Tee — Deshika");
     expect(productSeo({ ...product, seo_title: "Best tee in Dhaka" }).title).toBe("Best tee in Dhaka");
     expect(productSeo({ ...product, seo_description: "Custom" }).description).toBe("Custom");
   });

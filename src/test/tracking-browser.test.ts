@@ -76,7 +76,7 @@ describe('browser marketing scripts on server-capable hosting', () => {
     const { initTracking, track } = await import('@/lib/tracking');
     await initTracking(settings);
     track.purchase('order-blocked', 1850);
-    expect(localStorage.getItem('comfort-z-tracked-order-blocked')).toBeNull();
+    expect(localStorage.getItem('deshika-tracked-order-blocked')).toBeNull();
     permission.granted = true;
     permission.listener();
     await vi.waitFor(() => expect(window.fbq).toBeDefined());
