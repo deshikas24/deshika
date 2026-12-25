@@ -1,3 +1,4 @@
+import { publicSupabaseKey, publicSupabaseUrl } from "@/lib/supabase/public-env";
 import { createFileRoute } from "@tanstack/react-router";
 import { buildWebManifest } from "@/lib/favicon";
 import { normalizeStorefront, STOREFRONT_KEY } from "@/lib/site-settings";
@@ -9,8 +10,8 @@ export const Route = createFileRoute("/manifest.webmanifest")({
       GET: async () => {
         let faviconUrl: string | null = null;
         try {
-          const url = process.env["SUPABASE_URL"];
-          const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
+          const url = publicSupabaseUrl();
+          const key = publicSupabaseKey();
           if (url && key) {
             const { createClient } = await import("@supabase/supabase-js");
             const supabase = createClient(url, key, {

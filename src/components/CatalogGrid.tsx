@@ -1,5 +1,7 @@
 import { Link, useRouter, type ErrorComponentProps } from '@tanstack/react-router';
+import { useEffect, useState } from 'react';
 import { PackageOpen, RefreshCw } from 'lucide-react';
+import { MAX_AUTO_RETRIES } from '@/lib/read-retry';
 import { useQueryErrorResetBoundary } from '@tanstack/react-query';
 import { Button } from './ui/button';
 import { ProductCard } from './ProductCard';
@@ -15,9 +17,20 @@ export function CatalogGrid({ products, categories }: { products: Product[]; cat
   if (!products.length) return <div className="py-20 text-center"><PackageOpen className="mx-auto size-10 text-muted-foreground" /><h2 className="mt-4 text-xl font-semibold">No products yet</h2><p className="mt-2 text-muted-foreground">New favorites are on their way.</p></div>;
   return <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">{products.map(p => <ProductCard key={p.id} product={p} category={categories.find(c => c.id === p.category_id)?.name} />)}</div>;
 }
+// Counts automatic retries for this page load, so a store that stays down ends on the button instead of looping.
+let autoRetries = 0;
 export function CatalogError({ reset }: ErrorComponentProps) {
   const router = useRouter();
   const boundary = useQueryErrorResetBoundary();
+  const [retrying, setRetrying] = useState(false);
+  useEffect(() => {
+    if (autoRetries >= MAX_AUTO_RETRIES) return;
+    autoRetries += 1;
+    setRetrying(true);
+    const timer = setTimeout(() => { boundary.reset(); void router.invalidate(); reset(); }, 400 * autoRetries);
+    return () => clearTimeout(timer);
+  }, [boundary, router, reset]);
+  if (retrying) return <div role="status" className="mx-auto max-w-7xl px-4 py-20 text-center text-muted-foreground">Loading the collection…</div>;
   return <div role="alert" className="mx-auto max-w-7xl px-4 py-20 text-center"><h1 className="text-2xl font-bold">The collection couldn’t load</h1><p className="mt-3 text-muted-foreground">Please try again in a moment.</p><Button className="mt-6" onClick={() => { boundary.reset(); void router.invalidate(); reset(); }}><RefreshCw />Try again</Button></div>;
 }
 export function CatalogNotFound() {

@@ -1,3 +1,4 @@
+import { publicSupabaseKey, publicSupabaseUrl } from "@/lib/supabase/public-env";
 import { createFileRoute } from "@tanstack/react-router";
 import { getRouterInstance } from "@tanstack/react-start";
 import { sitemapPathForLocation, sitemapStaticPaths, sitemapXML, isSitemapRouteIncluded, type SitemapEntry } from "@/lib/sitemap";
@@ -14,8 +15,8 @@ export const Route = createFileRoute("/sitemap.xml")({
         const entries: SitemapEntry[] = sitemapStaticPaths(router).map((path) => ({ path }));
 
         const { createClient } = await import("@supabase/supabase-js");
-        const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
-        const supabase = createClient(process.env["SUPABASE_URL"]!, key, {
+        const key = publicSupabaseKey()!;
+        const supabase = createClient(publicSupabaseUrl()!, key, {
           auth: { persistSession: false, autoRefreshToken: false },
           global: { fetch: (input, init) => {
             const headers = new Headers(init?.headers);

@@ -65,3 +65,4 @@ use the editor.
 - Orders are soft-deleted via orders.deleted_at (admin column grant + RLS); every admin/customer order read and best_selling filters deleted_at IS NULL, and hard DELETE is admin-only for binned rows; keeps removals reversible.
 - Site address: `VITE_SITE_URL` → SITE_URL (seo.ts); robots.txt is a server route.
 - First-admin email: admin-owner.ts and claim_first_admin SQL must match.
+- Server public Supabase URL/key come from src/lib/supabase/public-env.ts (runtime vars, then build-time VITE_*); public reads spread READ_RETRY and CatalogError auto-retries; keeps first loads working on hosts with only build variables.

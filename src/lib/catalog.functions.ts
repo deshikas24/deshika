@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import type { Database } from '@/lib/supabase/types';
 import type { Product, Category, Variant } from './catalog';
 import { z } from 'zod';
+import { publicSupabaseKey, publicSupabaseUrl } from '@/lib/supabase/public-env';
 import { normalizeStorefront, STOREFRONT_KEY } from './site-settings';
 import { normalizeShipping, SHIPPING_KEY } from './shipping';
 import { normalizeTracking, TRACKING_KEY } from './tracking-settings';
@@ -11,8 +12,8 @@ import { normalizePromo, PROMO_KEY } from './promo';
 import { normalizeHomepage, HOMEPAGE_KEY } from './homepage';
 
 function publicClient() {
-  const key = process.env['SUPABASE_PUBLISHABLE_KEY'];
-  const url = process.env['SUPABASE_URL'];
+  const key = publicSupabaseKey();
+  const url = publicSupabaseUrl();
   if (!key || !url) throw new Error('Store connection is unavailable.');
   return createClient<Database>(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
