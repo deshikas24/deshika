@@ -61,8 +61,8 @@ use the editor.
 - The promotional slider uses Embla for swipe and manual navigation with paused, reduced-motion-aware autoplay; this prevents touch gestures from opening banner links.
 - Install banner and /manifest.webmanifest use the uploaded favicon (fallback public/icons); no storefront service worker, so caching stays unaffected.
 - Public catalog/settings reads restrict active inventory and allowlisted keys; admins retain full role-gated reads.
-- Pages CI opts into Nitro cloudflare-pages; Lovable keeps its pinned target, preserving both hosts.
+- Pages CI: Nitro cloudflare-pages; Lovable keeps its target.
 - Orders are soft-deleted via orders.deleted_at (admin column grant + RLS); every admin/customer order read and best_selling filters deleted_at IS NULL, and hard DELETE is admin-only for binned rows; keeps removals reversible.
-- Site address: `VITE_SITE_URL` → SITE_URL (seo.ts); robots.txt is a server route.
+- Site address: VITE_SITE_URL (seo.ts); robots.txt is a server route.
 - First-admin email: admin-owner.ts and claim_first_admin SQL must match.
-- Server public Supabase URL/key come from src/lib/supabase/public-env.ts (runtime vars, then build-time VITE_*); public reads spread READ_RETRY and CatalogError auto-retries; keeps first loads working on hosts with only build variables.
+- Server Supabase URL/key: supabase/public-env.ts (runtime, then VITE_*); public reads use READ_RETRY.
